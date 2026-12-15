@@ -1,3 +1,4 @@
+// Cache the illustration controls and visual elements once; the HTML provides these IDs/classes.
 const temperatureInput = document.querySelector("#temperature");
 const durationInput = document.querySelector("#duration");
 const temperatureValue = document.querySelector("#temperature-value");
@@ -16,14 +17,21 @@ const tooltipMessage = document.querySelector("#tooltip-message");
 const algaeGlyph = document.querySelector(".algae-glyph svg");
 const algaePercent = document.querySelector("#algae-percent");
 const algaeFill = document.querySelector("#algae-fill");
+
+// Keep the active colony and the current illustrative heat scenario in shared UI state.
 let selectedColony = null;
 let touchFocusedColony = null;
 let scenario = { heatDose: 0, bleaching: 0, algaeRetained: 1, deadCoralDisplay: false };
 
+// Recalculate the illustrative response to the selected temperature and duration.
 function updateScenario() {
   const temperature = Number(temperatureInput.value);
   const weeks = Number(durationInput.value);
+  // This classroom scenario approximates accumulated heat dose as temperature x weeks.
+  // Values below 1 degree contribute no heat dose in this simplified model.
   const heatDoseValue = temperature >= 1 ? temperature * weeks : 0;
+  // The illustration scales bleaching linearly to full bleaching at 8 degree-weeks;
+  // 20 degree-weeks switches to a separate near-complete-mortality-risk illustration.
   const bleaching = Math.min(1, heatDoseValue / 8);
   const deadCoralDisplay = heatDoseValue >= 20;
 
@@ -40,11 +48,13 @@ function updateScenario() {
   bleachedCoral.setAttribute("opacity", deadCoralDisplay ? "0" : bleaching.toFixed(3));
   bleachedCoralDetails.setAttribute("opacity", deadCoralDisplay ? "0" : bleaching.toFixed(3));
   heatHaze.style.opacity = (bleaching * 0.65).toFixed(3);
+  // Reduce the visible algae as bleaching increases; hide them in the mortality-risk state.
   algaeCells.forEach((cells) => {
     cells.style.opacity = (deadCoralDisplay ? 0 : scenario.algaeRetained).toFixed(3);
   });
 
   scene.classList.toggle("show-dead-coral", deadCoralDisplay);
+  // Apply the most severe applicable status first so the text and styling agree.
   coralStatus.classList.remove("is-bleaching", "is-severe", "is-dead");
   if (deadCoralDisplay) {
     coralStatus.textContent = "Near-complete mortality risk";
@@ -59,11 +69,14 @@ function updateScenario() {
     coralStatus.textContent = "Healthy";
   }
 
+  // Keep the fill of each range control synchronized with its current value.
   updateSliderTrack(temperatureInput);
   updateSliderTrack(durationInput);
   if (selectedColony) updateTooltipContent();
 }
 
+// Paint the filled portion of a range input. Temperature uses a fixed severity gradient;
+// duration uses a single-color progress track.
 function updateSliderTrack(slider) {
   const min = Number(slider.min);
   const max = Number(slider.max);
@@ -75,12 +88,14 @@ function updateSliderTrack(slider) {
   slider.style.background = color;
 }
 
+// Refresh the selected colony tooltip whenever the scenario changes.
 function updateTooltipContent() {
   const algaeRetention = scenario.deadCoralDisplay ? 0 : scenario.algaeRetained;
   const retainedPercent = Math.round(algaeRetention * 100);
   tooltipColony.textContent = selectedColony.dataset.colony;
   tooltipState.classList.remove("is-bleaching", "is-severe", "is-dead");
 
+  // Keep the explanation aligned with the same thresholds used by updateScenario().
   if (scenario.deadCoralDisplay) {
     tooltipState.textContent = "Near-complete mortality risk";
     tooltipState.classList.add("is-dead");
@@ -103,6 +118,8 @@ function updateTooltipContent() {
   algaeGlyph.style.opacity = String(algaeRetention);
 }
 
+// Place the colony tooltip near its target on wide layouts, clamping it to the scene.
+// On narrow layouts CSS positions the tooltip instead, so clear the inline coordinates.
 function positionTooltip() {
   if (!selectedColony || tooltip.hidden) return;
 
@@ -122,10 +139,12 @@ function positionTooltip() {
   let top = colonyRect.top - sceneRect.top - 14;
   let below = false;
 
+  // If there is not enough room above the coral, try below it.
   if (top - tooltipRect.height < 12) {
     top = colonyRect.bottom - sceneRect.top + 14;
     below = true;
   }
+  // If the alternate placement also overflows, keep the tooltip within the scene.
   if (top + (below ? tooltipRect.height : 0) > scene.clientHeight - 12) {
     top = Math.max(tooltipRect.height + 12, scene.clientHeight - 12);
     below = false;
@@ -136,6 +155,7 @@ function positionTooltip() {
   tooltip.style.top = `${top}px`;
 }
 
+// Remove visual and accessibility state before dismissing the current tooltip.
 function hideTooltip() {
   if (!selectedColony) return;
   selectedColony.classList.remove("is-active");
@@ -145,6 +165,7 @@ function hideTooltip() {
   tooltip.classList.remove("tooltip-below");
 }
 
+// Select a colony, expose the tooltip relationship to assistive technology, and position it.
 function showTooltip(colony) {
   hideTooltip();
   selectedColony = colony;
@@ -155,17 +176,20 @@ function showTooltip(colony) {
   positionTooltip();
 }
 
+// Support pointer, touch, keyboard focus, and Escape dismissal for each interactive colony.
 document.querySelectorAll(".coral-colony").forEach((colony) => {
   colony.addEventListener("pointerenter", (event) => {
     touchFocusedColony = event.pointerType === "touch" ? colony : null;
     showTooltip(colony);
   });
   colony.addEventListener("pointerleave", () => {
+    // A touch-triggered focused colony stays open after the synthetic pointer leaves.
     if (touchFocusedColony === colony && document.activeElement === colony) return;
     if (selectedColony === colony) hideTooltip();
   });
   colony.addEventListener("pointerup", (event) => {
     if (event.pointerType !== "touch") return;
+    // Focus makes the touch interaction persist and gives keyboard users the same target.
     touchFocusedColony = colony;
     colony.focus();
     showTooltip(colony);
@@ -183,6 +207,7 @@ document.querySelectorAll(".coral-colony").forEach((colony) => {
   });
 });
 
+// A touch outside a colony dismisses the tooltip; taps on a colony are handled above.
 scene.addEventListener("pointerdown", (event) => {
   if (event.pointerType !== "touch" || event.target.closest?.(".coral-colony")) return;
   const activeColony = selectedColony;
@@ -191,12 +216,15 @@ scene.addEventListener("pointerdown", (event) => {
   hideTooltip();
 });
 
+// Reposition the active tooltip when the scene's screen position may have changed.
 window.addEventListener("resize", positionTooltip);
 window.addEventListener("scroll", positionTooltip, true);
 temperatureInput.addEventListener("input", updateScenario);
 durationInput.addEventListener("input", updateScenario);
+// Render the initial illustration from the controls' default values.
 updateScenario();
 
+// Cache map controls, drawing surfaces, labels, and region/cell tooltip elements.
 const mapSlider = document.querySelector("#map-time-slider");
 const mapDate = document.querySelector("#map-current-date");
 const mapTimeValue = document.querySelector("#map-time-value");
@@ -232,7 +260,11 @@ const responseButtons = document.querySelectorAll(".response-option");
 const responseCount = document.querySelector("#response-count");
 const responseTrackFill = document.querySelector("#response-track-fill");
 const responseSummary = document.querySelector("#response-summary");
+
+// Alert colors use NOAA alert-code order, from no/low stress toward the highest category.
 const alertColors = ["#54d4bd", "#9bdc77", "#f3d16f", "#f1a05f", "#ef795f", "#e85e6c"];
+
+// Each slider position selects a description and three impact statements for the reef.
 const impactConditions = [
   {
     name: "Healthy reef",
@@ -262,6 +294,9 @@ const impactConditions = [
     ]
   }
 ];
+
+// Text and labels for the selectable stressor cards; these explain contributors without
+// implying that local stressors replace sustained ocean heat as the main global driver.
 const bleachingStressors = {
   heat: {
     visual: "HEAT",
@@ -285,11 +320,14 @@ const bleachingStressors = {
     effect: "Cleaner coastal water can reduce added stress, but local measures cannot stop ocean warming."
   }
 };
+
+// Map state: selected region, loaded observations, current raster hit-test data, and pinned tooltip cell.
 let selectedMapRegion = "global";
 let heatMapData = null;
 let heatMapSamples = null;
 let pinnedMapCell = null;
 
+// Parse YYYY-MM as a UTC date so the displayed month does not shift across time zones.
 function formatMapDate(value) {
   const [year, month] = value.split("-").map(Number);
   return new Date(Date.UTC(year, month - 1, 1)).toLocaleDateString("en", {
@@ -299,12 +337,14 @@ function formatMapDate(value) {
   });
 }
 
+// Convert a source alert code to the user-facing label; "."/null represent missing data.
 function alertLabel(code, labels) {
   if (code === null) return "No data";
   if (code > 5) return "Alert Level 3+";
   return labels[code] || `Alert code ${code}`;
 }
 
+// Project geographic coordinates into the map's 1000 x 500 equirectangular viewBox.
 function projectLongitude(longitude) {
   return ((longitude + 180) / 360) * 1000;
 }
@@ -313,6 +353,7 @@ function projectLatitude(latitude) {
   return ((90 - latitude) / 180) * 500;
 }
 
+// Choose readable "nice" axis intervals rather than displaying an arbitrary decimal step.
 function getCoordinateTicks(min, max, maxTicks = 5) {
   const roughStep = (max - min) / (maxTicks - 1);
   const magnitude = 10 ** Math.floor(Math.log10(roughStep));
@@ -325,6 +366,7 @@ function getCoordinateTicks(min, max, maxTicks = 5) {
   return ticks;
 }
 
+// Add the appropriate hemisphere suffix while keeping zero unambiguous.
 function formatCoordinate(value, positiveHemisphere, negativeHemisphere) {
   if (value === 0) return "0°";
   const magnitude = Math.abs(value);
@@ -332,6 +374,7 @@ function formatCoordinate(value, positiveHemisphere, negativeHemisphere) {
   return `${formatted}°${value > 0 ? positiveHemisphere : negativeHemisphere}`;
 }
 
+// Rebuild the longitude and latitude labels for the active global or regional viewport.
 function renderMapAxes(data, viewBox) {
   const regional = selectedMapRegion !== "global";
   const bounds = regional ? data.regions[selectedMapRegion].bounds : null;
@@ -361,11 +404,13 @@ function renderMapAxes(data, viewBox) {
   });
 }
 
+// Return the full map viewport or a padded, aspect-ratio-correct crop around one region.
 function getMapViewport(data) {
   if (selectedMapRegion === "global") return { x: 0, y: 0, width: 1000, height: 500 };
 
   const bounds = data.regions[selectedMapRegion]?.bounds;
   if (!bounds) return { x: 0, y: 0, width: 1000, height: 500 };
+  // Regional bounds are stored as [north, south, west, east].
   const [north, south, west, east] = bounds;
   const westX = projectLongitude(west);
   const eastX = projectLongitude(east);
@@ -373,6 +418,7 @@ function getMapViewport(data) {
   const southY = projectLatitude(south);
   const centerX = (westX + eastX) / 2;
   const centerY = (northY + southY) / 2;
+  // Add 60% padding around the source bounds before fitting the map's 2:1 frame.
   let viewportWidth = (eastX - westX) * 1.6;
   let viewportHeight = (southY - northY) * 1.6;
   const mapAspectRatio = 2;
@@ -391,9 +437,12 @@ function getMapViewport(data) {
   };
 }
 
+// Rasterize the selected month's gridded observations into the canvas and retain
+// per-pixel source-cell indices so the same rendered grid can power hover tooltips.
 function drawHeatGrid(data, monthIndex) {
   const frame = heatGridCanvas.getBoundingClientRect();
   if (!frame.width || !frame.height) return;
+  // Limit the backing store resolution to avoid excessive memory use on high-DPI screens.
   const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
   const width = Math.ceil(frame.width);
   const height = Math.ceil(frame.height);
@@ -407,6 +456,7 @@ function drawHeatGrid(data, monthIndex) {
   const viewBox = getMapViewport(data);
   worldMap.setAttribute("viewBox", `${viewBox.x} ${viewBox.y} ${viewBox.width} ${viewBox.height}`);
   renderMapAxes(data, viewBox);
+  // Typed arrays keep the per-pixel alert level and source-cell lookup compact.
   const maxLevels = new Uint8Array(width * height);
   const sampleRegionIndices = new Uint8Array(width * height);
   const sampleCellIndices = new Int32Array(width * height);
@@ -420,6 +470,8 @@ function drawHeatGrid(data, monthIndex) {
     region.cells.forEach(([latitudeMilli, longitudeMilli, monthlyCodes], cellIndex) => {
       const code = monthlyCodes[monthIndex];
       if (code === ".") return;
+      // The dataset stores coordinates in thousandths of a degree; convert to degrees
+      // before projecting each grid-cell center into viewBox coordinates.
       const xView = projectLongitude(longitudeMilli / 1000);
       const yView = projectLatitude(latitudeMilli / 1000);
       const xStart = Math.max(0, Math.floor(((xView - cellWidthView / 2 - viewBox.x) / viewBox.width) * width));
@@ -427,6 +479,8 @@ function drawHeatGrid(data, monthIndex) {
       const yStart = Math.max(0, Math.floor(((yView - cellHeightView / 2 - viewBox.y) / viewBox.height) * height));
       const yEnd = Math.min(height, Math.ceil(((yView + cellHeightView / 2 - viewBox.y) / viewBox.height) * height));
       const level = Math.min(Number(code), alertColors.length - 1);
+      // Fill every screen pixel covered by the source grid cell. If cells overlap at
+      // this resolution, keep the highest alert level and its source cell for inspection.
       for (let y = yStart; y < yEnd; y += 1) {
         for (let x = xStart; x < xEnd; x += 1) {
           const position = y * width + x;
@@ -440,6 +494,7 @@ function drawHeatGrid(data, monthIndex) {
     });
   });
 
+  // Paint the raster buffer; low/no-stress cells are slightly transparent for context.
   for (let y = 0; y < height; y += 1) {
     for (let x = 0; x < width; x += 1) {
       const position = y * width + x;
@@ -461,11 +516,14 @@ function drawHeatGrid(data, monthIndex) {
   };
 }
 
+// Hide the map-cell tooltip and clear any touch-pinned cell selection.
 function hideMapCellTooltip() {
   pinnedMapCell = null;
   mapCellTooltip.hidden = true;
 }
 
+// Draw a compact time series of alert bars for a cell or region and expose the same
+// information as an accessible text label.
 function renderMapTrend(codes, dates) {
   mapCellTrend.replaceChildren();
   codes.forEach((trendCode, index) => {
@@ -492,6 +550,7 @@ function renderMapTrend(codes, dates) {
   mapCellTrendDates.append(firstDate, lastDate);
 }
 
+// Place a map tooltip next to the pointer, switching sides when it would leave the map.
 function positionMapCellTooltip(event) {
   mapCellTooltip.hidden = false;
   const wrapRect = mapWrap.getBoundingClientRect();
@@ -508,12 +567,16 @@ function positionMapCellTooltip(event) {
   mapCellTooltip.style.top = `${top}px`;
 }
 
+// Resolve a pointer position to its rendered source cell, then show that cell's
+// alert level, coordinates, and recent monthly trend. Touch calls can pin/unpin it.
 function showMapCellTooltip(event, pin = false) {
   if (!heatMapSamples || (event.pointerType === "touch" && !pin) || (pinnedMapCell && !pin)) return;
   const canvasRect = heatGridCanvas.getBoundingClientRect();
+  // Pointer coordinates are in CSS pixels, matching the raster dimensions retained in heatMapSamples.
   const x = Math.floor(((event.clientX - canvasRect.left) / canvasRect.width) * heatMapSamples.width);
   const y = Math.floor(((event.clientY - canvasRect.top) / canvasRect.height) * heatMapSamples.height);
   const position = y * heatMapSamples.width + x;
+  // Empty pixels and positions beyond the canvas have no source observation to describe.
   if (
     x < 0 || y < 0 || x >= heatMapSamples.width || y >= heatMapSamples.height ||
     heatMapSamples.cellIndices[position] === -1
@@ -535,6 +598,7 @@ function showMapCellTooltip(event, pin = false) {
   const code = Number(monthlyCodes[heatMapSamples.monthIndex]);
   const latitude = latitudeMilli / 1000;
   const longitude = longitudeMilli / 1000;
+  // Limit the mini-trend to the selected month and at most the five preceding observations.
   const trendStart = Math.max(0, heatMapSamples.monthIndex - 5);
   const trendCodes = Array.from(monthlyCodes.slice(trendStart, heatMapSamples.monthIndex + 1));
   const dateLabels = heatMapData.dates.slice(trendStart, heatMapSamples.monthIndex + 1);
@@ -548,6 +612,7 @@ function showMapCellTooltip(event, pin = false) {
   positionMapCellTooltip(event);
 }
 
+// Show a region summary from precomputed monthly aggregates when hovering its map marker.
 function showMapRegionTooltip(event, regionName) {
   if (!heatMapData) return;
   const region = heatMapData.regions[regionName];
@@ -567,6 +632,7 @@ function showMapRegionTooltip(event, regionName) {
   positionMapCellTooltip(event);
 }
 
+// Update the impact illustration and its explanatory text from the condition slider.
 function updateReefImpact() {
   const condition = impactConditions[Number(reefConditionInput.value)];
   reefConditionValue.textContent = condition.name;
@@ -583,6 +649,7 @@ function updateReefImpact() {
   updateSliderTrack(reefConditionInput);
 }
 
+// Synchronize the active stressor card, its accessibility state, visual label, and copy.
 function selectBleachingStressor(button) {
   const stressor = bleachingStressors[button.dataset.stressor];
   stressorButtons.forEach((option) => {
@@ -598,6 +665,8 @@ function selectBleachingStressor(button) {
   stressorEffect.textContent = stressor.effect;
 }
 
+// Summarize the selected response actions without suggesting that local actions alone
+// can offset ocean warming.
 function updateResponsePlan() {
   const selected = Array.from(responseButtons).filter((button) => button.getAttribute("aria-pressed") === "true");
   const hasGlobalAction = selected.some((button) => button.dataset.action === "global");
@@ -621,12 +690,14 @@ function updateResponsePlan() {
   }
 }
 
+// Refresh all map summaries and the heat grid for the slider's selected month.
 function renderMapMonth(data) {
   const monthIndex = Number(mapSlider.value);
   const dateLabel = formatMapDate(data.dates[monthIndex]);
   mapWrap.dataset.view = selectedMapRegion;
   mapDate.textContent = dateLabel;
   mapTimeValue.value = dateLabel;
+  // The global view sums cell counts across all regions; a regional view uses one region.
   const visibleCellCount = selectedMapRegion === "global"
     ? Object.values(data.regions).reduce((total, region) => total + region.summaries[monthIndex].totalCells, 0)
     : data.regions[selectedMapRegion].summaries[monthIndex].totalCells;
@@ -652,6 +723,7 @@ function renderMapMonth(data) {
     const coveragePercent = summary.totalCells
       ? Math.round((summary.alertCells / summary.totalCells) * 100)
       : 0;
+    // Coverage counts cells at Watch or higher; it is not the percentage of reef area.
     coverage.textContent = summary.totalCells
       ? `${coveragePercent}% of ${summary.totalCells.toLocaleString()} cells at Watch or higher`
       : "No grid cells available";
@@ -661,6 +733,7 @@ function renderMapMonth(data) {
   drawHeatGrid(data, monthIndex);
 }
 
+// Change the region selection, update pressed states, clear stale tooltip content, and redraw.
 function selectMapRegion(regionName) {
   selectedMapRegion = regionName;
   mapViewButtons.forEach((button) => {
@@ -672,6 +745,8 @@ function selectMapRegion(regionName) {
   if (heatMapData) renderMapMonth(heatMapData);
 }
 
+// Load the preprocessed NOAA grid data. Keep the controls disabled until validation
+// succeeds, and surface network/schema failures in the page as well as the console.
 fetch("data/coral_heat_stress_map/map_data.json")
   .then((response) => {
     if (!response.ok) {
@@ -683,6 +758,7 @@ fetch("data/coral_heat_stress_map/map_data.json")
     if (!data.dates?.length || !data.regions || !data.resolutionDegrees) {
       throw new Error("NOAA heat-stress grid is missing dates, regions, or resolution");
     }
+    // Start at the most recent date and enable the timeline only after data is ready.
     heatMapData = data;
     mapSlider.max = String(data.dates.length - 1);
     mapSlider.value = String(data.dates.length - 1);
@@ -699,17 +775,21 @@ fetch("data/coral_heat_stress_map/map_data.json")
     mapDataError.textContent = `${error.message}. Open this page through a local web server to load its data file.`;
   });
 
+// Recompute the canvas at its new display size; discard an anchored tooltip whose
+// screen position was based on the old layout.
 window.addEventListener("resize", () => {
   hideMapCellTooltip();
   if (heatMapData) renderMapMonth(heatMapData);
 });
 
+// Region buttons select a viewport; map markers also preview a region summary on hover.
 mapViewButtons.forEach((button) => {
   button.addEventListener("click", () => {
     selectMapRegion(button.dataset.mapRegion);
   });
 });
 
+// Location markers support both hover summaries and click-to-select behavior.
 mapLocationMarkers.forEach((marker) => {
   marker.addEventListener("pointerenter", (event) => {
     showMapRegionTooltip(event, marker.dataset.mapRegion);
@@ -718,6 +798,7 @@ mapLocationMarkers.forEach((marker) => {
   marker.addEventListener("click", () => selectMapRegion(marker.dataset.mapRegion));
 });
 
+// Cell tooltips follow mouse movement, while touch requires an explicit tap to pin/unpin.
 heatGridCanvas.addEventListener("pointermove", showMapCellTooltip);
 heatGridCanvas.addEventListener("pointerup", (event) => {
   if (event.pointerType === "touch") showMapCellTooltip(event, true);
@@ -727,6 +808,8 @@ heatGridCanvas.addEventListener("pointerleave", () => {
 });
 mapSlider.addEventListener("input", hideMapCellTooltip);
 reefConditionInput.addEventListener("input", updateReefImpact);
+
+// Wire the explanatory stressor and response-plan controls.
 stressorButtons.forEach((button) => {
   button.addEventListener("click", () => selectBleachingStressor(button));
 });
@@ -738,4 +821,6 @@ responseButtons.forEach((button) => {
     updateResponsePlan();
   });
 });
+
+// Initialize the lower-page content from the markup's default control values.
 updateReefImpact();
