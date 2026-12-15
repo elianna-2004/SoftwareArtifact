@@ -1,0 +1,81 @@
+name: Deploy static site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Validate source and bundled data
+        run: |
+          node --check js/script.js
+          python3 -m py_compile download_coral_heat_stress_map.py
+          gzip -t data/coral_heat_stress_map/*.csv.gz
+          python3 - <<'PY'
+          import csv
+          import gzip
+          import json
+          from pathlib import Path
+
+          paths = [
+              Path("data/coral_heat_stress_map/map_data.json"),
+              Path("data/coral_reef_bleaching_multiregion.json"),
+          ]
+          data = [json.loads(path.read_text(encoding="utf-8")) for path in paths]
+          assert len(data[0]["dates"]) == 18
+          assert sum(len(region["cells"]) for region in data[0]["regions"].values()) == 18812
+          expected_rows = {
+              "florida_keys.csv.gz": 17100,
+              "main_hawaiian_islands.csv.gz": 147780,
+              "northern_great_barrier_reef.csv.gz": 173736,
+              "all_regions.csv.gz": 338616,
+          }
+          for name, count in expected_rows.items():
+              with gzip.open(Path("data/coral_heat_stress_map") / name, "rt", newline="") as stream:
+                  assert sum(1 for _ in csv.DictReader(stream)) == count, name
+          assert all(Path(path).is_file() for path in [
+              "index.html", "css/styles.css", "js/script.js", "data/world-countries.svg"
+          ])
+          PY
+
+      - name: Prepare Pages artifact
+        run: |
+          mkdir -p _site
+          cp index.html README.md _site/
+          cp -R css js data _site/
+          find _site/data/coral_heat_stress_map -type f -name '*.csv' -delete
+          touch _site/.nojekyll
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

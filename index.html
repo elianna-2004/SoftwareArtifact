@@ -3,20 +3,406 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Assignment 3: Coral Reef Bleaching</title>
+  <meta name="theme-color" content="#03121f">
+  <title>When Reefs Turn White</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <main class="container">
-    <header class="intro">
-      <p class="eyebrow">Assignment 3</p>
-      <h1>Coral Reef Bleaching</h1>
-      <p>Explore the provided coral reef bleaching dataset.</p>
-    </header>
-    <section id="app" aria-label="Assignment content">
-      <p id="status" role="status">Loading page…</p>
-    </section>
+  <main class="ocean-scene" aria-label="Interactive coral reef heat stress experiment">
+    <div class="heat-glow" aria-hidden="true"></div>
+    <div class="scene-ui">
+      <header class="scene-heading">
+        <p class="eyebrow"><span class="coral-mark" aria-hidden="true">✳</span> CORAL IN CRISIS</p>
+        <h1>When reefs turn <span>white.</span></h1>
+        <p>Adjust the heat exposure, then hover over, tap, or focus a coral to see its algae respond.</p>
+        <a class="scene-explore-link" href="#global-map-title">Explore NOAA reef observations <span aria-hidden="true">↓</span></a>
+      </header>
+      <section class="experiment-panel" aria-label="Adjust the heat exposure scenario">
+        <div class="panel-topline">
+          <span class="panel-kicker">HEAT EXPOSURE EXPERIMENT</span>
+          <span class="reef-location">GREAT BARRIER REEF</span>
+        </div>
+        <div class="control-group">
+          <div class="control-label">
+            <label for="temperature">Temperature above summertime maximum</label>
+            <output id="temperature-value" for="temperature">0.5 °C</output>
+          </div>
+          <input id="temperature" name="temperature" type="range" min="0" max="3" step="0.1" value="0.5">
+          <div class="range-scale"><span>At usual maximum</span><span>+3 °C</span></div>
+        </div>
+        <div class="control-group">
+          <div class="control-label">
+            <label for="duration">Duration of exposure</label>
+            <output id="duration-value" for="duration">0 weeks</output>
+          </div>
+          <input id="duration" name="duration" type="range" min="0" max="12" step="1" value="0">
+          <div class="range-scale"><span>0 weeks</span><span>12 weeks</span></div>
+        </div>
+        <div class="result-row" aria-live="polite">
+          <div>
+            <span class="result-label">CORAL RESPONSE</span>
+            <strong id="coral-status">Healthy</strong>
+          </div>
+          <div class="heat-dose">
+            <strong id="heat-dose">0.0</strong>
+            <span>°C-weeks DHW</span>
+          </div>
+        </div>
+        <p class="model-note">Illustrative: heat stress accumulates at 1 °C or more above the usual summertime maximum. Whitening is scaled to accumulated heat stress, not a reef forecast. At 20+ DHW, prolonged heat exposure changes the coral to brown as an illustration of high mortality risk, not a certainty.</p>
+        <details class="heat-scale-details">
+          <summary>NOAA alert, DHW, and expected-impact scale</summary>
+          <div class="heat-scale-table-wrap">
+            <table class="heat-scale-table">
+              <thead>
+                <tr><th scope="col">NOAA alert</th><th scope="col">DHW (°C-weeks)</th><th scope="col">Expected impact</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><span class="heat-scale-level"><i class="heat-scale-swatch scale-watch"></i>No Stress / Watch</span></th><td>Varies</td><td>Low current heat stress</td></tr>
+                <tr><th scope="row"><span class="heat-scale-level"><i class="heat-scale-swatch scale-warning"></i>Bleaching Warning</span></th><td>0–4</td><td>Possible bleaching</td></tr>
+                <tr><th scope="row"><span class="heat-scale-level"><i class="heat-scale-swatch scale-alert-1"></i>Alert Level 1</span></th><td>4–8</td><td>Significant bleaching risk</td></tr>
+                <tr><th scope="row"><span class="heat-scale-level"><i class="heat-scale-swatch scale-alert-2"></i>Alert Level 2</span></th><td>8–12</td><td>Heat-sensitive corals begin dying</td></tr>
+                <tr><th scope="row"><span class="heat-scale-level"><i class="heat-scale-swatch scale-alert-3"></i>Alert Level 3</span></th><td>12–16</td><td>Mortality across multiple species</td></tr>
+                <tr><th scope="row"><span class="heat-scale-level"><i class="heat-scale-swatch scale-alert-4"></i>Alert Level 4</span></th><td>16–20</td><td>Risk of mortality exceeding 50%</td></tr>
+                <tr><th scope="row"><span class="heat-scale-level"><i class="heat-scale-swatch scale-alert-5"></i>Alert Level 5</span></th><td>20+</td><td>Risk of mortality exceeding 80%</td></tr>
+                <tr class="heat-scale-dead-row"><th scope="row"><span class="heat-scale-level"><i class="heat-scale-swatch scale-dead"></i>Dead coral (brown)</span></th><td>20+ DHW after prolonged heat</td><td>Brown display illustrates high mortality risk; not a guaranteed outcome</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="heat-scale-note">Reference bands are simplified. NOAA alert levels also use accumulated heat stress and HotSpot; impacts are risks, not guaranteed outcomes. At 20+ DHW, this illustration switches to brown to show high mortality risk, not confirmed death. This experiment's heat slider is not a local mortality forecast. <a href="https://coralreefwatch.noaa.gov/product/vs/description.php" target="_blank" rel="noreferrer">NOAA alert-level definitions</a></p>
+        </details>
+      </section>
+    </div>
+    <div class="light-shafts" aria-hidden="true"></div>
+    <div class="water-caustics" aria-hidden="true"></div>
+    <div class="heat-haze" aria-hidden="true"></div>
+    <svg class="seascape" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" role="group" aria-label="Interactive coral reef illustration. Hover over or focus a coral to learn about its response.">
+      <defs>
+        <linearGradient id="reef-shadow" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0b5963"/>
+          <stop offset="1" stop-color="#062c3c"/>
+        </linearGradient>
+        <linearGradient id="coral-cyan" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#70e0ca"/>
+          <stop offset="1" stop-color="#15868a"/>
+        </linearGradient>
+        <linearGradient id="coral-lilac" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#c59fdf"/>
+          <stop offset="1" stop-color="#69549e"/>
+        </linearGradient>
+        <linearGradient id="coral-peach" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#f4b28e"/>
+          <stop offset="1" stop-color="#c86d79"/>
+        </linearGradient>
+        <radialGradient id="water-glow">
+          <stop stop-color="#58d8d0" stop-opacity=".48"/>
+          <stop offset="1" stop-color="#33b6c0" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <ellipse cx="695" cy="730" rx="610" ry="180" fill="url(#water-glow)" opacity=".34"/>
+      <path d="M0 700c121-57 198-9 305-42 105-32 157-91 265-63 95 25 153-40 253-20 130 26 179-10 280 15 119 29 229-5 337 49v261H0V700Z" fill="#073447"/>
+      <path d="M0 765c100-56 159-30 240-49 90-21 139-76 217-51 93 29 142-18 221-25 91-8 136 42 227 24 113-23 181-20 271 2 96 24 187-5 264 21v213H0V765Z" fill="url(#reef-shadow)"/>
+
+      <g class="coral coral-far" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M169 868c15-46 17-78 3-112m5 79c-31-13-46-36-47-67m51 39c28-16 39-41 37-69m286 136c-9-53-4-89 16-123m-15 80c-28-13-40-35-39-62m44 40c28-17 37-42 32-70m-18 68c29-4 49-20 58-48m448 118c-9-56-4-88 16-123m-15 82c-31-12-47-35-48-66m53 42c27-17 38-41 33-68m-18 66c30-2 49-17 60-44m207 102c-12-45-10-72 7-103m-8 65c-24-11-34-29-33-52m38 34c21-15 29-34 25-57" stroke="#13717a" stroke-width="16"/>
+      </g>
+
+      <g id="healthy-coral" class="coral coral-color" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <g class="coral-colony" data-colony="Lagoon coral" role="img" tabindex="0" aria-label="Lagoon coral; hover or focus for details">
+          <path class="coral-hit-area" d="M68 916c18-62 16-108-7-153m10 112c-34-15-51-43-48-79m58 48c37-20 51-51 43-86m-21 67c33-5 54-22 66-52"/>
+          <path d="M68 916c18-62 16-108-7-153m10 112c-34-15-51-43-48-79m58 48c37-20 51-51 43-86m-21 67c33-5 54-22 66-52" stroke="url(#coral-cyan)" stroke-width="23"/>
+          <g class="algae-cells" aria-hidden="true"><circle cx="61" cy="809" r="4"/><circle cx="76" cy="788" r="3.5"/><circle cx="98" cy="778" r="4"/><circle cx="119" cy="805" r="3"/><circle cx="53" cy="832" r="3.5"/></g>
+        </g>
+        <g class="coral-colony" data-colony="Sunset coral" role="img" tabindex="0" aria-label="Sunset coral; hover or focus for details">
+          <path class="coral-hit-area" d="M306 922c-14-55-8-98 17-139m-14 102c-35-11-54-35-58-70m62 44c34-20 47-49 40-82m-21 65c33-7 54-26 62-57"/>
+          <path d="M306 922c-14-55-8-98 17-139m-14 102c-35-11-54-35-58-70m62 44c34-20 47-49 40-82m-21 65c33-7 54-26 62-57" stroke="url(#coral-peach)" stroke-width="18"/>
+          <g class="algae-cells" aria-hidden="true"><circle cx="313" cy="831" r="4"/><circle cx="333" cy="805" r="3"/><circle cx="281" cy="820" r="3.5"/><circle cx="357" cy="831" r="4"/></g>
+        </g>
+        <g class="coral-colony" data-colony="Violet branching coral" role="img" tabindex="0" aria-label="Violet branching coral; hover or focus for details">
+          <path class="coral-hit-area" d="M604 925c14-61 11-104-12-148m12 108c-34-13-52-39-51-74m55 47c35-21 48-49 41-84m-22 66c34-6 55-24 64-55m-70 31c-1-39 14-66 46-88"/>
+          <path d="M604 925c14-61 11-104-12-148m12 108c-34-13-52-39-51-74m55 47c35-21 48-49 41-84m-22 66c34-6 55-24 64-55m-70 31c-1-39 14-66 46-88" stroke="url(#coral-lilac)" stroke-width="21"/>
+          <g class="algae-cells" aria-hidden="true"><circle cx="594" cy="813" r="4"/><circle cx="612" cy="835" r="3"/><circle cx="648" cy="820" r="3.5"/><circle cx="675" cy="795" r="4"/><circle cx="654" cy="762" r="3"/></g>
+        </g>
+        <g class="coral-colony" data-colony="Turquoise branching coral" role="img" tabindex="0" aria-label="Turquoise branching coral; hover or focus for details">
+          <path class="coral-hit-area" d="M837 925c-10-59-3-99 23-137m-19 99c-35-10-55-33-60-68m65 42c33-21 44-50 35-82m-17 66c34-8 53-28 60-59m-68 37c-4-37 8-65 37-90"/>
+          <path d="M837 925c-10-59-3-99 23-137m-19 99c-35-10-55-33-60-68m65 42c33-21 44-50 35-82m-17 66c34-8 53-28 60-59m-68 37c-4-37 8-65 37-90" stroke="url(#coral-cyan)" stroke-width="20"/>
+          <g class="algae-cells" aria-hidden="true"><circle cx="851" cy="811" r="4"/><circle cx="819" cy="824" r="3.5"/><circle cx="864" cy="787" r="3"/><circle cx="895" cy="790" r="4"/><circle cx="876" cy="753" r="3"/></g>
+        </g>
+        <g class="coral-colony" data-colony="Peach coral" role="img" tabindex="0" aria-label="Peach coral; hover or focus for details">
+          <path class="coral-hit-area" d="M1103 928c13-59 8-101-17-143m17 104c-35-13-51-39-49-75m54 47c34-21 46-50 37-84m-19 67c33-7 53-26 61-57"/>
+          <path d="M1103 928c13-59 8-101-17-143m17 104c-35-13-51-39-49-75m54 47c34-21 46-50 37-84m-19 67c33-7 53-26 61-57" stroke="url(#coral-peach)" stroke-width="22"/>
+          <g class="algae-cells" aria-hidden="true"><circle cx="1087" cy="818" r="4"/><circle cx="1110" cy="840" r="3"/><circle cx="1143" cy="817" r="3.5"/><circle cx="1176" cy="794" r="4"/></g>
+        </g>
+        <g class="coral-colony" data-colony="Indigo coral" role="img" tabindex="0" aria-label="Indigo coral; hover or focus for details">
+          <path class="coral-hit-area" d="M1300 921c-7-53 2-88 29-121m-24 84c-31-8-50-27-56-59m61 35c29-20 38-45 29-74m-11 60c30-9 47-28 51-56"/>
+          <path d="M1300 921c-7-53 2-88 29-121m-24 84c-31-8-50-27-56-59m61 35c29-20 38-45 29-74m-11 60c30-9 47-28 51-56" stroke="url(#coral-lilac)" stroke-width="18"/>
+          <g class="algae-cells" aria-hidden="true"><circle cx="1326" cy="824" r="4"/><circle cx="1292" cy="818" r="3"/><circle cx="1350" cy="797" r="3.5"/><circle cx="1378" cy="807" r="4"/></g>
+        </g>
+        <g class="coral-colony coral-growth-form" data-colony="Table coral" role="img" tabindex="0" aria-label="Table coral; hover or focus for details">
+          <path class="coral-hit-area" d="M478 926c-4-19-3-39 4-57m-5 18c-17-1-31-7-41-18 18-2 33 1 46 9m2-18c18-11 34-13 52-6-12 12-29 18-50 21"/>
+          <path d="M478 926c-4-19-3-39 4-57m-5 18c-17-1-31-7-41-18 18-2 33 1 46 9m2-18c18-11 34-13 52-6-12 12-29 18-50 21" stroke="url(#coral-peach)" stroke-width="14"/>
+        </g>
+        <g class="coral-colony coral-growth-form" data-colony="Brain coral" role="img" tabindex="0" aria-label="Brain coral; hover or focus for details">
+          <path class="coral-hit-area" d="M991 923c-12-17-8-42 9-57 19-17 51-18 72-3 18 12 23 38 11 60z"/>
+          <path class="coral-solid" d="M991 923c-12-17-8-42 9-57 19-17 51-18 72-3 18 12 23 38 11 60z" fill="url(#coral-cyan)" stroke="#77c8c0" stroke-width="4"/>
+        </g>
+      </g>
+      <g id="bleached-coral" class="coral bleached-coral" fill="none" stroke="#f1faf8" stroke-linecap="round" stroke-linejoin="round" opacity="0">
+        <path d="M68 916c18-62 16-108-7-153m10 112c-34-15-51-43-48-79m58 48c37-20 51-51 43-86m-21 67c33-5 54-22 66-52" stroke-width="23"/>
+        <path d="M306 922c-14-55-8-98 17-139m-14 102c-35-11-54-35-58-70m62 44c34-20 47-49 40-82m-21 65c33-7 54-26 62-57" stroke-width="18"/>
+        <path d="M604 925c14-61 11-104-12-148m12 108c-34-13-52-39-51-74m55 47c35-21 48-49 41-84m-22 66c34-6 55-24 64-55m-70 31c-1-39 14-66 46-88" stroke-width="21"/>
+        <path d="M837 925c-10-59-3-99 23-137m-19 99c-35-10-55-33-60-68m65 42c33-21 44-50 35-82m-17 66c34-8 53-28 60-59m-68 37c-4-37 8-65 37-90" stroke-width="20"/>
+        <path d="M1103 928c13-59 8-101-17-143m17 104c-35-13-51-39-49-75m54 47c34-21 46-50 37-84m-19 67c33-7 53-26 61-57" stroke-width="22"/>
+        <path d="M1300 921c-7-53 2-88 29-121m-24 84c-31-8-50-27-56-59m61 35c29-20 38-45 29-74m-11 60c30-9 47-28 51-56" stroke-width="18"/>
+        <path d="M478 926c-4-19-3-39 4-57m-5 18c-17-1-31-7-41-18 18-2 33 1 46 9m2-18c18-11 34-13 52-6-12 12-29 18-50 21" stroke-width="14"/>
+        <path d="M991 923c-12-17-8-42 9-57 19-17 51-18 72-3 18 12 23 38 11 60z" stroke-width="4"/>
+      </g>
+      <g id="coral-details" class="coral-details" aria-hidden="true">
+        <path class="coral-detail" d="M66 893c8-24 9-49 3-76m-31 38c10 3 19 8 27 15m38-18c-6 10-13 18-21 24m53-39c-7 10-16 17-27 23M307 900c-4-19-3-39 3-58m-43 26c11 4 20 9 28 16m48-19c-6 10-13 17-21 23m59-41c-7 11-16 19-27 25M603 902c8-26 7-51-3-77m-29 40c11 3 20 9 28 17m43-19c-6 10-13 18-22 24m54-40c-8 11-17 19-29 25m-41-29c2-20 11-37 27-51M838 902c-4-24 0-48 11-70m-51 37c11 3 20 8 28 15m44-20c-5 10-12 18-21 24m57-40c-7 11-16 19-28 26m-49-28c0-20 8-37 22-53M1102 901c7-23 6-47-3-72m-27 41c10 3 19 8 27 15m43-19c-5 10-12 18-21 24m55-41c-7 11-15 18-27 24m-151 34c-6-17-3-34 7-48m71-4c12 11 16 26 10 43m-63-25c17 4 35 4 52 0m-50 17c16-7 31-18 42-32m-31 44c5-14 15-26 28-35"/>
+        <circle class="coral-detail-polyp" cx="61" cy="763" r="4"/><circle class="coral-detail-polyp" cx="45" cy="796" r="3"/><circle class="coral-detail-polyp" cx="121" cy="777" r="3.5"/>
+        <circle class="coral-detail-polyp" cx="323" cy="783" r="3.5"/><circle class="coral-detail-polyp" cx="265" cy="815" r="3"/><circle class="coral-detail-polyp" cx="369" cy="783" r="3.5"/>
+        <circle class="coral-detail-polyp" cx="592" cy="777" r="4"/><circle class="coral-detail-polyp" cx="559" cy="811" r="3"/><circle class="coral-detail-polyp" cx="650" cy="774" r="3.5"/><circle class="coral-detail-polyp" cx="650" cy="739" r="3"/>
+        <circle class="coral-detail-polyp" cx="860" cy="788" r="4"/><circle class="coral-detail-polyp" cx="781" cy="813" r="3"/><circle class="coral-detail-polyp" cx="895" cy="766" r="3.5"/>
+        <circle class="coral-detail-polyp" cx="1086" cy="785" r="4"/><circle class="coral-detail-polyp" cx="1054" cy="817" r="3"/><circle class="coral-detail-polyp" cx="1174" cy="771" r="3.5"/>
+        <circle class="coral-detail-polyp" cx="1329" cy="800" r="4"/><circle class="coral-detail-polyp" cx="1270" cy="805" r="3"/><circle class="coral-detail-polyp" cx="1376" cy="783" r="3.5"/>
+        <path class="coral-detail" d="M475 906c-4-12-3-23 2-34m-27 1c10 0 19 3 28 9m20-20c-1 8-5 15-12 21m518 37c-6-15-4-31 6-43m66 7c9 12 11 25 5 39m-62-23c17 4 35 4 52 0m-49 17c16-7 31-18 42-32m-31 44c5-14 15-26 28-35"/>
+        <circle class="coral-detail-polyp" cx="482" cy="868" r="3"/><circle class="coral-detail-polyp" cx="434" cy="869" r="3"/><circle class="coral-detail-polyp" cx="527" cy="858" r="3"/>
+      </g>
+      <g id="bleached-coral-details" class="bleached-coral-details" aria-hidden="true">
+        <use href="#coral-details"/>
+      </g>
+
+      <g class="sea-fans" fill="none" stroke-linecap="round">
+        <path d="M441 909c-5-86 11-135 52-176m-48 141c-35-44-44-82-32-122m36 102c35-43 49-82 40-121m-39 100c-48-22-75-52-82-91m91 70c44-21 69-49 77-84" stroke="#5bbeb6" stroke-opacity=".8" stroke-width="5"/>
+        <path d="M982 909c-8-81 4-128 40-169m-37 135c-35-39-45-73-36-110m39 93c31-41 43-77 33-111m-32 91c-44-18-69-44-77-80m84 61c42-22 63-48 68-81" stroke="#a988ce" stroke-opacity=".7" stroke-width="4"/>
+      </g>
+
+      <g class="anemones" fill="none" stroke-linecap="round">
+        <path d="M227 902c-4-34-20-52-38-67m38 68c9-38 27-54 49-64m-49 63c0-41-10-65-29-84m29 84c21-32 43-42 68-42" stroke="#e692a0" stroke-width="7"/>
+        <path d="M1202 908c-4-35-20-53-39-67m39 68c10-38 28-54 50-64m-50 63c0-41-10-65-29-84m29 84c21-32 43-42 68-42" stroke="#e3b67d" stroke-width="7"/>
+      </g>
+
+      <g class="fish-school fish-school-one" fill="#b9f1e7">
+        <path d="M0 0c13-13 34-13 48 0C34 13 13 13 0 0Zm44 0 20-15v30L44 0Zm-25 0h3"/>
+        <path d="M74 37c10-10 26-10 37 0-11 10-27 10-37 0Zm34 0 16-12v24l-16-12Z"/>
+        <path d="M-65 49c8-8 21-8 30 0-9 8-22 8-30 0Zm27 0 13-9v18l-13-9Z"/>
+      </g>
+      <g class="fish-school fish-school-two" fill="#d2f3e7">
+        <path d="M0 0c11-11 29-11 41 0C29 11 11 11 0 0Zm38 0 17-13v26L38 0Zm-21 0h2"/>
+        <path d="M65 31c8-8 21-8 30 0-9 8-22 8-30 0Zm27 0 13-10v20l-13-10Z"/>
+        <path d="M-52 36c7-7 18-7 26 0-8 7-19 7-26 0Zm24 0 11-8v16l-11-8Z"/>
+      </g>
+      <g class="fish-school fish-school-three" fill="#78c9c8">
+        <path d="M0 0c9-9 23-9 33 0-10 9-24 9-33 0Zm31 0 14-11v22L31 0Z"/>
+        <path d="M54 26c7-7 18-7 26 0-8 7-19 7-26 0Zm24 0 11-8v16l-11-8Z"/>
+      </g>
+
+      <g class="bubbles" fill="none" stroke="#bcebe6">
+        <circle cx="158" cy="610" r="5"/><circle cx="181" cy="564" r="2.5"/><circle cx="201" cy="525" r="4"/>
+        <circle cx="394" cy="698" r="4"/><circle cx="420" cy="653" r="2"/><circle cx="1115" cy="620" r="5"/>
+        <circle cx="1141" cy="576" r="2.5"/><circle cx="1160" cy="536" r="4"/><circle cx="1274" cy="710" r="3"/>
+        <circle cx="756" cy="598" r="3"/><circle cx="779" cy="558" r="1.8"/><circle cx="801" cy="520" r="3.5"/>
+      </g>
+      <g class="drifting-particles" fill="#c6f4ee">
+        <circle cx="91" cy="398" r="2"/><circle cx="234" cy="488" r="1.5"/><circle cx="326" cy="337" r="2"/>
+        <circle cx="526" cy="454" r="1.5"/><circle cx="704" cy="389" r="2"/><circle cx="883" cy="471" r="1.5"/>
+        <circle cx="1039" cy="345" r="2"/><circle cx="1234" cy="447" r="1.5"/><circle cx="1361" cy="374" r="2"/>
+      </g>
+    </svg>
+    <aside id="coral-tooltip" class="coral-tooltip" role="tooltip" aria-live="polite" hidden>
+      <div class="tooltip-heading">
+        <span class="tooltip-kicker">CORAL DETAILS</span>
+        <strong id="tooltip-colony">Coral</strong>
+        <span id="tooltip-state" class="tooltip-state">Healthy</span>
+      </div>
+      <div class="tooltip-body">
+        <span class="algae-glyph" aria-hidden="true">
+          <svg viewBox="0 0 48 48">
+            <circle cx="14" cy="13" r="3"/><circle cx="29" cy="11" r="2.5"/><circle cx="34" cy="25" r="3"/>
+            <circle cx="20" cy="29" r="2.5"/><circle cx="11" cy="36" r="2"/><circle cx="27" cy="39" r="2"/>
+          </svg>
+        </span>
+        <p id="tooltip-message"></p>
+      </div>
+      <div class="algae-meter">
+        <div><span>SYMBIOTIC ALGAE RETAINED</span><strong id="algae-percent">100%</strong></div>
+        <span class="algae-track"><span id="algae-fill"></span></span>
+        <span class="tooltip-footnote">Illustrative response for this scenario</span>
+      </div>
+    </aside>
   </main>
+  <section class="global-map-section" aria-labelledby="global-map-title">
+    <div class="global-map-content">
+      <header class="map-heading">
+        <p class="eyebrow"><span class="coral-mark" aria-hidden="true">✳</span> REEFS IN VIEW</p>
+        <h2 id="global-map-title">Heat stress, <span>across the ocean.</span></h2>
+        <p>Explore NOAA’s 5-km heat-stress snapshots across three reef regions. Choose a view, move the month slider, and hover or tap a cell to follow its recent alert history. On touchscreens, tap an uncolored map area to close cell details.</p>
+      </header>
+
+      <div class="global-map-panel">
+        <div class="map-toolbar">
+          <div>
+            <span class="map-kicker">NOAA CORAL REEF WATCH · 5-KM GRID</span>
+            <p class="map-period" aria-live="polite"><strong id="map-current-date">Loading observations…</strong><span id="map-observation-count"></span></p>
+          </div>
+          <p class="map-units">Monthly snapshot · alert level by grid cell · coordinates in degrees</p>
+        </div>
+
+        <div class="map-view-controls" role="group" aria-label="Choose map view">
+          <span class="map-view-label">Map view</span>
+          <button type="button" class="map-view-button is-active" data-map-region="global" aria-pressed="true">Global</button>
+          <button type="button" class="map-view-button" data-map-region="Florida Keys" aria-pressed="false">Florida Keys</button>
+          <button type="button" class="map-view-button" data-map-region="Main Hawaiian Islands" aria-pressed="false">Hawaiian Islands</button>
+          <button type="button" class="map-view-button" data-map-region="Northern Great Barrier Reef" aria-pressed="false">Northern Great Barrier Reef</button>
+        </div>
+
+        <div class="world-map-wrap">
+          <svg id="reef-world-map" class="world-map world-map-base" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+            <g class="map-graticule" aria-hidden="true">
+              <path d="M167 0V500M333 0V500M500 0V500M667 0V500M833 0V500M0 125H1000M0 250H1000M0 375H1000"/>
+            </g>
+            <image class="world-country-layer" href="data/world-countries.svg" x="0" y="0" width="1000" height="500" preserveAspectRatio="none" aria-hidden="true"/>
+          </svg>
+          <canvas id="reef-heat-grid" class="world-map-heat-grid" role="img" aria-label="NOAA 5-km reef heat-stress grid; latitude and longitude are shown in degrees, and cell colors indicate the 7-day maximum bleaching alert for the selected month. Hover or tap a cell for its recent alert history."></canvas>
+          <div id="map-location-markers" class="map-location-markers" role="group" aria-label="Regional grid locations; select a marker to zoom in">
+            <button type="button" class="map-location-marker map-location-marker--hawaii" data-map-region="Main Hawaiian Islands" aria-label="Main Hawaiian Islands; show regional heat-stress summary and zoom">
+              <svg viewBox="0 0 32 40" aria-hidden="true"><path d="M16 1C7.7 1 1 7.6 1 15.7 1 26.5 16 39 16 39s15-12.5 15-23.3C31 7.6 24.3 1 16 1Z"/><circle cx="16" cy="15" r="5"/></svg>
+              <span>Hawaiian Islands</span>
+            </button>
+            <button type="button" class="map-location-marker map-location-marker--florida" data-map-region="Florida Keys" aria-label="Florida Keys; show regional heat-stress summary and zoom">
+              <svg viewBox="0 0 32 40" aria-hidden="true"><path d="M16 1C7.7 1 1 7.6 1 15.7 1 26.5 16 39 16 39s15-12.5 15-23.3C31 7.6 24.3 1 16 1Z"/><circle cx="16" cy="15" r="5"/></svg>
+              <span>Florida Keys</span>
+            </button>
+            <button type="button" class="map-location-marker map-location-marker--gbr" data-map-region="Northern Great Barrier Reef" aria-label="Northern Great Barrier Reef; show regional heat-stress summary and zoom">
+              <svg viewBox="0 0 32 40" aria-hidden="true"><path d="M16 1C7.7 1 1 7.6 1 15.7 1 26.5 16 39 16 39s15-12.5 15-23.3C31 7.6 24.3 1 16 1Z"/><circle cx="16" cy="15" r="5"/></svg>
+              <span>N. Great Barrier Reef</span>
+            </button>
+          </div>
+          <div class="map-coordinate-axes" aria-hidden="true">
+            <div id="map-longitude-axis" class="map-axis map-longitude-axis"></div>
+            <div id="map-latitude-axis" class="map-axis map-latitude-axis"></div>
+          </div>
+          <div id="map-cell-tooltip" class="map-cell-tooltip" role="tooltip" aria-live="polite" hidden>
+            <span id="map-cell-region" class="map-cell-region"></span>
+            <strong id="map-cell-alert"></strong>
+            <span id="map-cell-coordinates" class="map-cell-coordinates"></span>
+            <span class="map-cell-trend-title">Recent monthly alerts · bar height = level</span>
+            <div id="map-cell-trend" class="map-cell-trend" role="img"></div>
+            <span id="map-cell-trend-dates" class="map-cell-trend-dates"></span>
+            <span class="map-cell-trend-key">NOAA levels 4–5 grouped as 3+ · gray = no data</span>
+          </div>
+        </div>
+
+        <div class="map-legend" aria-label="Map color legend">
+          <span class="legend-title">NOAA 7-day maximum bleaching alert · 5-km cells</span>
+          <span class="legend-item"><i class="legend-swatch level-0"></i>No Stress</span>
+          <span class="legend-item"><i class="legend-swatch level-1"></i>Watch</span>
+          <span class="legend-item"><i class="legend-swatch level-2"></i>Warning</span>
+          <span class="legend-item"><i class="legend-swatch level-3"></i>Alert 1</span>
+          <span class="legend-item"><i class="legend-swatch level-4"></i>Alert 2</span>
+          <span class="legend-item"><i class="legend-swatch level-5"></i>Alert 3+</span>
+          <span class="legend-item"><i class="legend-swatch level-no-data"></i>No sampled data</span>
+        </div>
+
+        <div id="map-region-readings" class="map-region-readings" aria-live="polite"></div>
+
+        <div class="map-time-control">
+          <div class="map-slider-heading">
+            <label for="map-time-slider">Explore observations over time</label>
+            <output id="map-time-value" for="map-time-slider">—</output>
+          </div>
+          <input id="map-time-slider" type="range" min="0" max="0" value="0" step="1" disabled aria-label="Select month for regional coral reef alert levels">
+          <div class="map-time-endpoints"><span id="map-first-date">—</span><span id="map-last-date">—</span></div>
+        </div>
+
+        <p class="map-note">Each color represents the highest NOAA 7-day bleaching alert among sampled cells at that screen pixel. Transparent areas have no sampled data; rectangular download extents are not reef boundaries. NOAA alert Levels 4 and 5 share the “Alert 3+” display color. Sources: <a href="https://coastwatch.pfeg.noaa.gov/erddap/griddap/NOAA_DHW" target="_blank" rel="noreferrer">NOAA Coral Reef Watch data</a> · <a href="https://coralreefwatch.noaa.gov/product/vs/description.php" target="_blank" rel="noreferrer">alert methodology</a> · <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Natural Earth basemap</a> (public domain).</p>
+        <details class="map-data-details">
+          <summary>Data source, size, schema, and sample items</summary>
+          <div class="map-data-description">
+            <p><strong>Source.</strong> NOAA Coral Reef Watch 5-km gridded Bleaching Alert Area observations, downloaded through NOAA ERDDAP for Florida Keys, Main Hawaiian Islands, and Northern Great Barrier Reef. The period is July 2023–December 2024 (18 monthly snapshots).</p>
+            <p><strong>Transformations.</strong> The download script filters missing or land cells, keeps 7-day alert and heat/temperature fields, combines three regional CSVs into <code>all_regions.csv</code>, and compacts 18 monthly alert codes into <code>map_data.json</code>. <code>.</code> means no valid cell observation. NOAA Levels 4 and 5 are displayed together as “Alert 3+”; unsampled areas are not filled.</p>
+            <p><strong>Size.</strong> 338,616 regional CSV rows and 18,812 unique compact grid cells (950 Florida Keys, 8,210 Hawaiian Islands, 9,652 Northern Great Barrier Reef). The browser dataset is about 698 KB.</p>
+            <p><strong>Schema.</strong> Regional CSV columns: <code>region, date, latitude, longitude, alert_7day_max, alert_daily, degree_heating_weeks, hotspot_c, sst_c, sst_anomaly_c, alert_7day_label, source_url</code>. Compact JSON stores source, dates, grid resolution, alert labels, region bounds, and each sampled cell as <code>[latitude×1000, longitude×1000, 18-character alert-code string]</code>.</p>
+            <p><strong>Sample rows.</strong></p>
+            <ul>
+              <li><code>Florida Keys,2023-07-01,25.525,-82.125,1,1,0.0,0.79,30.72,1.76,Bleaching Watch</code></li>
+              <li><code>Main Hawaiian Islands,2023-07-01,22.525,-160.325,0,0,0.0,-1.1,25.78,0.09,No Stress</code></li>
+              <li><code>Northern Great Barrier Reef,2023-07-01,-10.675,142.025,0,0,0.0,-2.77,26.42,0.97,No Stress</code></li>
+            </ul>
+            <p><strong>Suitability.</strong> These observations support a direct month-by-month and region-by-region comparison of coral heat stress. The data are sufficient for spatial and temporal exploration, but simplified alert bands and rectangular download extents are not reef boundaries or local forecasts.</p>
+          </div>
+        </details>
+        <p id="map-data-error" class="map-data-error" role="alert" hidden></p>
+      </div>
+    </div>
+  </section>
+  <section class="reef-impact-section" aria-labelledby="reef-impact-title">
+    <div class="global-map-content">
+      <header class="impact-heading">
+        <p class="eyebrow"><span class="coral-mark" aria-hidden="true">✳</span> WHY REEFS MATTER</p>
+        <h2 id="reef-impact-title">A damaged reef changes <span>more than its color.</span></h2>
+        <p>Explore how reef condition can affect ocean life, nearby coasts, and the people who depend on reefs.</p>
+      </header>
+
+      <div class="impact-panel">
+        <div class="impact-control">
+          <div class="map-slider-heading">
+            <label for="reef-condition">Explore reef condition</label>
+            <output id="reef-condition-value" for="reef-condition" aria-live="polite">Healthy reef</output>
+          </div>
+          <input id="reef-condition" type="range" min="0" max="2" step="1" value="0" aria-label="Choose a reef condition to explore its effects">
+          <div class="impact-range-labels"><span>Healthy</span><span>Under stress</span><span>Damaged</span></div>
+        </div>
+
+        <svg id="reef-impact-art" class="impact-art" viewBox="0 0 900 250" role="img" aria-label="Illustration of a healthy coral reef" data-condition="healthy">
+          <defs>
+            <linearGradient id="impact-water" x1="0" y1="0" x2="0" y2="1">
+              <stop stop-color="#0b5265"/>
+              <stop offset="1" stop-color="#06263a"/>
+            </linearGradient>
+          </defs>
+          <rect width="900" height="250" rx="14" fill="url(#impact-water)"/>
+          <g class="impact-waves" fill="none" stroke="#83e5dc" stroke-linecap="round">
+            <path d="M20 88c48-20 90-20 138 0s90 20 138 0 90-20 138 0 90 20 138 0 90-20 138 0 90 20 172 0" opacity=".34" stroke-width="3"/>
+            <path d="M-25 112c45-15 80-15 125 0s80 15 125 0 80-15 125 0 80 15 125 0 80-15 125 0 80 15 125 0 80-15 125 0" opacity=".2" stroke-width="2"/>
+          </g>
+          <g class="impact-fish" fill="#c3f1e7">
+            <path d="M136 148c15-13 37-13 52 0-15 13-37 13-52 0Zm48 0 19-14v28l-19-14Z"/>
+            <path d="M259 126c12-10 29-10 41 0-12 10-29 10-41 0Zm37 0 15-11v22l-15-11Z"/>
+            <path d="M735 151c12-10 29-10 41 0-12 10-29 10-41 0Zm37 0 15-11v22l-15-11Z"/>
+          </g>
+          <path d="M0 209c117-27 188-5 284-22 96-18 159 14 254-2 117-20 206-11 362 17v48H0Z" fill="#0a4351"/>
+          <g class="impact-coral" fill="none" stroke="#73d9c5" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M350 245c8-39 8-66-7-94m6 70c-27-10-40-29-39-54m44 35c25-15 35-36 29-61m-20 48c24-5 39-19 45-41"/>
+            <path d="M514 245c-7-40-3-69 12-99m-12 69c-23-8-36-26-37-50m42 33c23-15 31-35 26-59m-14 46c24-6 38-20 43-43"/>
+          </g>
+          <g class="impact-algae" fill="#e9f779">
+            <circle cx="337" cy="169" r="4"/><circle cx="365" cy="157" r="3"/><circle cx="391" cy="186" r="3.5"/>
+            <circle cx="517" cy="161" r="4"/><circle cx="541" cy="175" r="3"/><circle cx="560" cy="156" r="3.5"/>
+          </g>
+        </svg>
+
+        <div class="impact-effects" aria-live="polite">
+          <article class="impact-effect">
+            <span class="impact-effect-number">01</span>
+            <h3>Habitat and food</h3>
+            <p id="impact-habitat"></p>
+          </article>
+          <article class="impact-effect">
+            <span class="impact-effect-number">02</span>
+            <h3>Coastal protection</h3>
+            <p id="impact-coast"></p>
+          </article>
+          <article class="impact-effect">
+            <span class="impact-effect-number">03</span>
+            <h3>People and livelihoods</h3>
+            <p id="impact-communities"></p>
+          </article>
+        </div>
+        <p class="impact-caveat">These are possible effects, not guaranteed outcomes or a local impact forecast. Bleaching does not always kill coral; effects vary with heat stress, reef structure, species, and time to recover.</p>
+      </div>
+    </div>
+  </section>
   <script src="js/script.js"></script>
 </body>
 </html>

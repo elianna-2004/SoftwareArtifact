@@ -1,0 +1,436 @@
+{
+  "source": "coral_reef_bleaching_multiregion.xlsx",
+  "locations": {
+    "Northern GBR": {
+      "name": "Northern Great Barrier Reef",
+      "latitude": -16.1,
+      "longitude": 145.975
+    },
+    "Florida Keys": {
+      "name": "Florida Keys",
+      "latitude": 24.75,
+      "longitude": -81.625
+    },
+    "Main Hawaiian Islands": {
+      "name": "Hawaii",
+      "latitude": 20.575,
+      "longitude": -157.7
+    }
+  },
+  "observations": [
+    {
+      "date": "2023-07",
+      "sites": [
+        {
+          "region": "Florida Keys",
+          "alertCode": 2,
+          "alertLabel": "Bleaching Warning",
+          "dhw": 2.7229
+        },
+        {
+          "region": "Main Hawaiian Islands",
+          "alertCode": 0,
+          "alertLabel": "No Stress",
+          "dhw": 0.0
+        },
+        {
+          "region": "Northern GBR",
+          "alertCode": 0,
+          "alertLabel": "No Stress",
+          "dhw": 1.12
+        }
+      ]
+    },
+    {
+      "date": "2023-08",
+      "sites": [
+        {
+          "region": "Florida Keys",
+          "alertCode": 5,
+          "alertLabel": "Alert Level 3",
+          "dhw": 13.3514
+        },
+        {
+          "region": "Main Hawaiian Islands",
+          "alertCode": 0,
+          "alertLabel": "No Stress",
+          "dhw": 0.0
+        },
+        {
+          "region": "Northern GBR",
+          "alertCode": 0,
+          "alertLabel": "No Stress",
+          "dhw": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2023-09",
+      "sites": [
+        {
+          "region": "Florida Keys",
+          "alertCode": 7,
+          "alertLabel": "Alert Level 5",
+          "dhw": 21.9257
+        },
+        {
+          "region": "Main Hawaiian Islands",
+          "alertCode": 1,
+          "alertLabel": "Bleaching Watch",
+          "dhw": 0.0
+        },
+        {
+          "region": "Northern GBR",
+          "alertCode": 0,
+          "alertLabel": "No Stress",
+          "dhw": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2023-10",
+      "sites": [
+        {
+          "region": "Florida Keys",
+          "alertCode": 1,
+          "alertLabel": "Bleaching Watch",
+          "dhw": 19.9571
+        },
+        {
+          "region": "Main Hawaiian Islands",
+          "alertCode": 0,
+          "alertLabel": "No Stress",
+          "dhw": 0.0
+        },
+        {
+          "region": "Northern GBR",
+          "alertCode": 0,
+          "alertLabel": "No Stress",
+          "dhw": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2023-11",
+      "sites": [
+        {
+          "region": "Florida Keys",
+          "alertCode": 0,
+          "alertLabel": "No Stress",
+          "dhw": 9.0671
+        },
+        {
+          "region": "Main Hawaiian Islands",
+          "alertCode": 1,
+          "alertLabel": "Bleaching Watch",
+          "dhw": 0.0
+        },
+        {
+          "region": "Northern GBR",
+          "alertCode": 0,
+          "alertLabel": "No Stress",
+          "dhw": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2023-12",
+      "sites": [
+        {
+          "region": "Florida Keys",
+          "alertCode": 0,
+          "alertLabel": "No Stress",
+          "dhw": 2.9514
+        },
+        {
+          "region": "Main Hawaiian Islands",
+          "alertCode": 0,
+          "alertLabel": "No Stress",
+          "dhw": 0.0
+        },
+        {
+          "region": "Northern GBR",
+          "alertCode": 0,
+          "alertLabel": "No Stress",
+          "dhw": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2024-01",
+      "sites": [
+        {
+          "region": "Florida Keys",
+          "alertCode": 0,
+          "alertLabel": "No Stress",
+          "dhw": 0.0
+        },
+        {
+          "region": "Main Hawaiian Islands",
+          "alertCode": 0,
+          "alertLabel": "No Stress",
+          "dhw": 0.0
+        },
+        {
+          "region": "Northern GBR",
+          "alertCode": 2,
+          "alertLabel": "Bleaching Warning",
+          "dhw": 0.7114
+        }
+      ]
+    },
+    {
+      "date": "2024-02",
+      "sites": [
+        {
+          "region": "Florida Keys",
+          "alertCode": 0,
+          "alertLabel": "No Stress",
+          "dhw": 0.0
+        },
+        {
+          "region": "Main Hawaiian Islands",
+          "alertCode": 0,
+          "alertLabel": "No Stress",
+          "dhw": 0.0
+        },
+        {
+          "region": "Northern GBR",
+          "alertCode": 3,
+          "alertLabel": "Alert Level 1",
+          "dhw": 5.6371
+        }
+      ]
+    },
+    {
+      "date": "2024-03",
+      "sites": [
+        {
+          "region": "Florida Keys",
+          "alertCode": 0,
+          "alertLabel": "No Stress",
+          "dhw": 0.0
+        },
+        {
+          "region": "Main Hawaiian Islands",
+          "alertCode": 0,
+          "alertLabel": "No Stress",
+          "dhw": 0.0
+        },
+        {
+          "region": "Northern GBR",
+          "alertCode": 4,
+          "alertLabel": "Alert Level 2",
+          "dhw": 11.4843
+        }
+      ]
+    },
+    {
+      "date": "2024-04",
+      "sites": [
+        {
+          "region": "Florida Keys",
+          "alertCode": 0,
+          "alertLabel": "No Stress",
+          "dhw": 0.0
+        },
+        {
+          "region": "Main Hawaiian Islands",
+          "alertCode": 0,
+          "alertLabel": "No Stress",
+          "dhw": 0.0
+        },
+        {
+          "region": "Northern GBR",
+          "alertCode": 5,
+          "alertLabel": "Alert Level 3",
+          "dhw": 11.8871
+        }
+      ]
+    },
+    {
+      "date": "2024-05",
+      "sites": [
+        {
+          "region": "Florida Keys",
+          "alertCode": 0,
+          "alertLabel": "No Stress",
+          "dhw": 0.0
+        },
+        {
+          "region": "Main Hawaiian Islands",
+          "alertCode": 0,
+          "alertLabel": "No Stress",
+          "dhw": 0.0
+        },
+        {
+          "region": "Northern GBR",
+          "alertCode": 0,
+          "alertLabel": "No Stress",
+          "dhw": 7.2471
+        }
+      ]
+    },
+    {
+      "date": "2024-06",
+      "sites": [
+        {
+          "region": "Florida Keys",
+          "alertCode": 2,
+          "alertLabel": "Bleaching Warning",
+          "dhw": 1.17
+        },
+        {
+          "region": "Main Hawaiian Islands",
+          "alertCode": 0,
+          "alertLabel": "No Stress",
+          "dhw": 0.0
+        },
+        {
+          "region": "Northern GBR",
+          "alertCode": 0,
+          "alertLabel": "No Stress",
+          "dhw": 0.9529
+        }
+      ]
+    },
+    {
+      "date": "2024-07",
+      "sites": [
+        {
+          "region": "Florida Keys",
+          "alertCode": 1,
+          "alertLabel": "Bleaching Watch",
+          "dhw": 1.5229
+        },
+        {
+          "region": "Main Hawaiian Islands",
+          "alertCode": 0,
+          "alertLabel": "No Stress",
+          "dhw": 0.0
+        },
+        {
+          "region": "Northern GBR",
+          "alertCode": 0,
+          "alertLabel": "No Stress",
+          "dhw": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2024-08",
+      "sites": [
+        {
+          "region": "Florida Keys",
+          "alertCode": 3,
+          "alertLabel": "Alert Level 1",
+          "dhw": 5.6086
+        },
+        {
+          "region": "Main Hawaiian Islands",
+          "alertCode": 0,
+          "alertLabel": "No Stress",
+          "dhw": 0.0
+        },
+        {
+          "region": "Northern GBR",
+          "alertCode": 0,
+          "alertLabel": "No Stress",
+          "dhw": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2024-09",
+      "sites": [
+        {
+          "region": "Florida Keys",
+          "alertCode": 4,
+          "alertLabel": "Alert Level 2",
+          "dhw": 9.3786
+        },
+        {
+          "region": "Main Hawaiian Islands",
+          "alertCode": 1,
+          "alertLabel": "Bleaching Watch",
+          "dhw": 0.0
+        },
+        {
+          "region": "Northern GBR",
+          "alertCode": 0,
+          "alertLabel": "No Stress",
+          "dhw": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2024-10",
+      "sites": [
+        {
+          "region": "Florida Keys",
+          "alertCode": 5,
+          "alertLabel": "Alert Level 3",
+          "dhw": 12.6914
+        },
+        {
+          "region": "Main Hawaiian Islands",
+          "alertCode": 1,
+          "alertLabel": "Bleaching Watch",
+          "dhw": 0.0
+        },
+        {
+          "region": "Northern GBR",
+          "alertCode": 0,
+          "alertLabel": "No Stress",
+          "dhw": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2024-11",
+      "sites": [
+        {
+          "region": "Florida Keys",
+          "alertCode": 0,
+          "alertLabel": "No Stress",
+          "dhw": 8.0957
+        },
+        {
+          "region": "Main Hawaiian Islands",
+          "alertCode": 1,
+          "alertLabel": "Bleaching Watch",
+          "dhw": 0.0
+        },
+        {
+          "region": "Northern GBR",
+          "alertCode": 0,
+          "alertLabel": "No Stress",
+          "dhw": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2024-12",
+      "sites": [
+        {
+          "region": "Florida Keys",
+          "alertCode": 0,
+          "alertLabel": "No Stress",
+          "dhw": 3.7886
+        },
+        {
+          "region": "Main Hawaiian Islands",
+          "alertCode": 0,
+          "alertLabel": "No Stress",
+          "dhw": 0.0
+        },
+        {
+          "region": "Northern GBR",
+          "alertCode": 1,
+          "alertLabel": "Bleaching Watch",
+          "dhw": 0.0
+        }
+      ]
+    }
+  ]
+}
