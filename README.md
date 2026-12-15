@@ -6,6 +6,8 @@ to see an illustrative coral-bleaching response. Hover over, tap, or
 keyboard-focus a coral to see how its tissue and symbiotic algae respond to the
 current scenario.
 
+# Team Members: Elianna Nahandast, Eric Villanueva
+
 ## Visualization brief
 
 **Problem.** Readers may know that rising ocean temperatures threaten coral
