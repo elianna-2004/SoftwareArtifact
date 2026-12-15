@@ -14,7 +14,7 @@
       <header class="scene-heading">
         <p class="eyebrow"><span class="coral-mark" aria-hidden="true">✳</span> CORAL IN CRISIS</p>
         <h1>When reefs turn <span>white.</span></h1>
-        <p>Adjust the heat exposure, then hover over, tap, or focus a coral to see its algae respond.</p>
+        <p><strong>For students, educators, and curious coastal audiences:</strong> explore how sustained ocean heat turns a healthy reef into a bleaching and mortality scenario. Adjust the heat exposure, then hover over, tap, or focus a coral to see its algae respond.</p>
         <a class="scene-explore-link" href="#global-map-title">Explore NOAA reef observations <span aria-hidden="true">↓</span></a>
       </header>
       <section class="experiment-panel" aria-label="Adjust the heat exposure scenario">
@@ -22,6 +22,7 @@
           <span class="panel-kicker">HEAT EXPOSURE EXPERIMENT</span>
           <span class="reef-location">GREAT BARRIER REEF</span>
         </div>
+        <p class="guided-instruction"><span>TRY IT</span> Move both sliders. Watch the heat dose and coral color change, then hover over, tap, or focus a coral to inspect its algae.</p>
         <div class="control-group">
           <div class="control-label">
             <label for="temperature">Temperature above summertime maximum</label>
@@ -236,10 +237,11 @@
       <header class="map-heading">
         <p class="eyebrow"><span class="coral-mark" aria-hidden="true">✳</span> REEFS IN VIEW</p>
         <h2 id="global-map-title">Heat stress, <span>across the ocean.</span></h2>
-        <p>Explore NOAA’s 5-km heat-stress snapshots across three reef regions. Choose a view, move the month slider, and hover or tap a cell to follow its recent alert history. On touchscreens, tap an uncolored map area to close cell details.</p>
+        <p><strong>The goal:</strong> compare how bleaching-alert patterns change over 18 months in three regions, moving from local events to a larger pattern.</p>
       </header>
 
       <div class="global-map-panel">
+        <p class="guided-instruction"><span>EXPLORE</span> 1. Choose Global or a reef region. 2. Drag the month slider below the map. 3. Hover over or tap a colored cell to see its alert and recent history.</p>
         <div class="map-toolbar">
           <div>
             <span class="map-kicker">NOAA CORAL REEF WATCH · 5-KM GRID</span>
@@ -333,6 +335,7 @@
           </div>
         </details>
         <p id="map-data-error" class="map-data-error" role="alert" hidden></p>
+        <a class="next-step-link" href="#reef-impact-title">Next: explore what reef damage can affect <span aria-hidden="true">↓</span></a>
       </div>
     </div>
   </section>
@@ -341,7 +344,7 @@
       <header class="impact-heading">
         <p class="eyebrow"><span class="coral-mark" aria-hidden="true">✳</span> WHY REEFS MATTER</p>
         <h2 id="reef-impact-title">A damaged reef changes <span>more than its color.</span></h2>
-        <p>Explore how reef condition can affect ocean life, nearby coasts, and the people who depend on reefs.</p>
+        <p>Drag the condition slider from healthy to damaged, then compare effects on ocean life, nearby coasts, and communities.</p>
       </header>
 
       <div class="impact-panel">
@@ -400,6 +403,7 @@
           </article>
         </div>
         <p class="impact-caveat">These are possible effects, not guaranteed outcomes or a local impact forecast. Bleaching does not always kill coral; effects vary with heat stress, reef structure, species, and time to recover.</p>
+        <a class="next-step-link" href="#bleaching-causes-title">Next: explore what contributes to bleaching <span aria-hidden="true">↓</span></a>
       </div>
     </div>
   </section>
@@ -408,7 +412,7 @@
       <header class="learning-heading">
         <p class="eyebrow"><span class="coral-mark" aria-hidden="true">✳</span> BLEACHING EXPLAINED · 01</p>
         <h2 id="bleaching-causes-title">For mass bleaching, <span>heat leads.</span></h2>
-        <p>Select a stressor to follow its role. Sustained ocean heat is the leading driver of mass bleaching; bright sunlight and local water-quality pressures can intensify harm or make recovery harder.</p>
+        <p>Select each stressor card to compare its role. Sustained ocean heat is the leading driver of mass bleaching; bright sunlight and local water-quality pressures can intensify harm or make recovery harder.</p>
       </header>
 
       <div class="causes-panel">
@@ -452,6 +456,7 @@
           <li><span>04</span><strong>Recovery is possible</strong><small>If stress eases, some corals recover</small></li>
         </ol>
         <p class="learning-sources">Sources: <a href="https://oceanservice.noaa.gov/facts/coral_bleach.html" target="_blank" rel="noreferrer">NOAA on coral bleaching</a> · <a href="https://www.epa.gov/coral-reefs/threats-coral-reefs" target="_blank" rel="noreferrer">U.S. EPA on reef threats</a>. Other stressors can compound heat stress; they are not all equivalent causes of mass bleaching.</p>
+        <a class="next-step-link" href="#reef-response-title">Next: build a response across scales <span aria-hidden="true">↓</span></a>
       </div>
     </div>
   </section>
@@ -461,35 +466,50 @@
       <header class="learning-heading">
         <p class="eyebrow"><span class="coral-mark" aria-hidden="true">✳</span> ROOM TO RECOVER · 02</p>
         <h2 id="reef-response-title">Build a response <span>at every scale.</span></h2>
-        <p>There is no single switch that prevents bleaching. Select actions to see how global climate work and local reef stewardship address different pressures.</p>
+        <p>Choose at least one action in each scale—Global, Watershed, and Reef—for a broad response mix. Extra cards add options, not requirements; select a card again to remove it.</p>
       </header>
 
       <div class="response-panel">
         <div class="response-options" role="group" aria-label="Add conservation actions to a response plan">
-          <button class="response-option" type="button" data-action="global" aria-pressed="false" aria-controls="response-plan">
+          <button class="response-option" type="button" data-action="global" data-scale="global" aria-pressed="false" aria-controls="response-plan">
             <span class="response-option-top"><span>01 · GLOBAL</span><span class="response-toggle">+ ADD</span></span>
             <strong>Slow the warming</strong>
             <span>Cut greenhouse-gas emissions to limit future ocean warming and acidification—the biggest long-term pressure.</span>
           </button>
-          <button class="response-option" type="button" data-action="watershed" aria-pressed="false" aria-controls="response-plan">
+          <button class="response-option" type="button" data-action="watershed" data-scale="watershed" aria-pressed="false" aria-controls="response-plan">
             <span class="response-option-top"><span>02 · WATERSHED</span><span class="response-toggle">+ ADD</span></span>
             <strong>Keep coastal water clean</strong>
             <span>Improve wastewater, stormwater, and erosion management to reduce sewage, excess nutrients, and sediment reaching reefs.</span>
           </button>
-          <button class="response-option" type="button" data-action="reef" aria-pressed="false" aria-controls="response-plan">
-            <span class="response-option-top"><span>03 · REEF</span><span class="response-toggle">+ ADD</span></span>
-            <strong>Protect recovery time</strong>
-            <span>Support local monitoring, sustainable fishing, safe recreation, and science-guided restoration where conditions are suitable.</span>
+          <button class="response-option" type="button" data-action="coastal-buffers" data-scale="watershed" aria-pressed="false" aria-controls="response-plan">
+            <span class="response-option-top"><span>03 · WATERSHED</span><span class="response-toggle">+ ADD</span></span>
+            <strong>Restore natural buffers</strong>
+            <span>Protect or restore wetlands and vegetated streamside buffers, where suitable, to slow sediment and nutrient runoff before it reaches reefs.</span>
+          </button>
+          <button class="response-option" type="button" data-action="reef-protection" data-scale="reef" aria-pressed="false" aria-controls="response-plan">
+            <span class="response-option-top"><span>04 · REEF</span><span class="response-toggle">+ ADD</span></span>
+            <strong>Protect reef habitat</strong>
+            <span>Support sustainable fishing, safe recreation, and local protections that reduce direct damage to reef habitat.</span>
+          </button>
+          <button class="response-option" type="button" data-action="monitoring" data-scale="reef" aria-pressed="false" aria-controls="response-plan">
+            <span class="response-option-top"><span>05 · REEF</span><span class="response-toggle">+ ADD</span></span>
+            <strong>Monitor and prepare</strong>
+            <span>Track heat stress, bleaching, and recovery so reef managers can plan and focus limited resources.</span>
+          </button>
+          <button class="response-option" type="button" data-action="restoration" data-scale="reef" aria-pressed="false" aria-controls="response-plan">
+            <span class="response-option-top"><span>06 · REEF</span><span class="response-toggle">+ ADD</span></span>
+            <strong>Restore strategically</strong>
+            <span>Use science-guided restoration only where conditions support it; restoration cannot replace reducing heat stress.</span>
           </button>
         </div>
 
         <div id="response-plan" class="response-plan" aria-live="polite" aria-atomic="true">
           <div class="response-plan-heading">
-            <span class="detail-tag">YOUR RESPONSE MIX</span>
-            <strong id="response-count">0 of 3 action scales</strong>
+            <span class="detail-tag">CORE SCALE COVERAGE</span>
+            <strong id="response-count">0 of 3 scales · 0 actions</strong>
           </div>
           <div class="response-track" aria-hidden="true"><span id="response-track-fill"></span></div>
-          <p id="response-summary">Choose one or more actions above. Select an added action again to remove it.</p>
+          <p id="response-summary">Choose any combination. One action in each scale makes a broad mix; extra cards are optional.</p>
         </div>
 
         <p class="response-caveat">This is a menu of complementary actions, not a recovery score or forecast. Local protections can reduce additional stress and support resilience, but they cannot substitute for addressing global warming. Restoration is site-specific and does not guarantee recovery.</p>

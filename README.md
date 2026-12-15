@@ -6,6 +6,34 @@ to see an illustrative coral-bleaching response. Hover over, tap, or
 keyboard-focus a coral to see how its tissue and symbiotic algae respond to the
 current scenario.
 
+## Visualization brief
+
+**Problem.** Readers may know that rising ocean temperatures threaten coral
+reefs, but it is difficult to connect an abstract warming trend to changes in
+heat stress, bleaching risk, and reef impacts over time and across locations.
+
+**Audience.** The page is designed for high-school and undergraduate students,
+educators, coastal-community visitors, and general readers who do not need
+specialized oceanography knowledge.
+
+**Goal.** Help the audience understand one central question: how does sustained
+heat accumulate over time, and how can those changes appear across three distant
+reef regions? The experience pairs an adjustable illustrative coral scenario
+with 18 months of NOAA gridded observations, clear alert legends, linked
+details, and practical consequences and responses.
+
+**Guided flow.** Visitors first adjust temperature and exposure duration and
+inspect a coral, then compare regional NOAA alerts by month and cell. They next
+explore effects across reef conditions, compare bleaching stressors, and build
+a mix of possible responses. Inline prompts and “Next” links reveal each step
+without requiring a tutorial or changing the page's exploratory controls.
+
+**Scope.** The project is ambitious but achievable: one interactive scenario,
+one shared world map with regional detail views, one 18-month time slider,
+cell-level details, and two concise explanatory sections. The implementation
+uses a static HTML/CSS/JavaScript page and a compact, bundled data file, so it
+can run without a server-side service or API key.
+
 ## Scenario model
 
 - Heat stress accumulates when the temperature anomaly is at least 1 °C:
@@ -65,11 +93,15 @@ sunlight may amplify heat stress, while water-quality pressures can harm
 nearshore corals and impede recovery. The bleaching sequence explains that a
 bleached coral is stressed, not necessarily dead.
 
-The response builder lets visitors combine global emissions reduction,
-watershed water-quality management, and reef-level stewardship/restoration.
-Its selection summary describes the scope of the chosen actions, not a
-scientific effectiveness score or a prediction. Local protections do not
-replace the need to address warming, and restoration is site-specific.
+The response builder lets visitors mix and match six actions: emissions
+reduction, watershed water-quality management, natural runoff buffers,
+reef-habitat protection, monitoring and preparedness, and science-guided
+restoration. Its progress indicator tracks coverage of the three core scales
+(global, watershed, and reef), not the number of cards selected: one action at
+each scale forms a broad mix, while the other cards are optional alternatives.
+The live summary describes the selected scales, not a scientific effectiveness
+score or a prediction. Local protections do not replace the need to address
+warming, and restoration is site-specific.
 
 The sections cite [NOAA's coral bleaching overview](https://oceanservice.noaa.gov/facts/coral_bleach.html),
 [EPA's reef threats](https://www.epa.gov/coral-reefs/threats-coral-reefs),

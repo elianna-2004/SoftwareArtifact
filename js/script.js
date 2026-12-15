@@ -669,24 +669,31 @@ function selectBleachingStressor(button) {
 // can offset ocean warming.
 function updateResponsePlan() {
   const selected = Array.from(responseButtons).filter((button) => button.getAttribute("aria-pressed") === "true");
-  const hasGlobalAction = selected.some((button) => button.dataset.action === "global");
+  const selectedScales = new Set(selected.map((button) => button.dataset.scale));
+  const hasGlobalAction = selectedScales.has("global");
+  const hasWatershedAction = selectedScales.has("watershed");
+  const hasReefAction = selectedScales.has("reef");
   const selectedCount = selected.length;
 
-  responseCount.textContent = `${selectedCount} of 3 action scales selected`;
-  responseTrackFill.style.width = `${(selectedCount / responseButtons.length) * 100}%`;
+  responseCount.textContent = `${selectedScales.size} of 3 scales · ${selectedCount} ${selectedCount === 1 ? "action" : "actions"}`;
+  responseTrackFill.style.width = `${(selectedScales.size / 3) * 100}%`;
 
   if (!selectedCount) {
-    responseSummary.textContent = "Choose one or more actions above. Select an added action again to remove it.";
-  } else if (selectedCount === 1 && hasGlobalAction) {
-    responseSummary.textContent = "Your selection addresses the main global heat driver. Add local protections to reduce additional pressures where reefs are managed.";
-  } else if (selectedCount === responseButtons.length) {
-    responseSummary.textContent = "Your mix spans global warming, coastal water quality, and reef stewardship. These actions complement one another; none guarantees recovery.";
+    responseSummary.textContent = "Choose any combination. One action in each scale makes a broad mix; extra cards are optional.";
+  } else if (selectedScales.size === 3) {
+    responseSummary.textContent = "Your mix covers global warming, watershed pressures, and reef action. That's a broad cross-scale response; extra cards are optional, and no mix guarantees recovery.";
+  } else if (hasGlobalAction && hasWatershedAction) {
+    responseSummary.textContent = "Your mix addresses global warming and watershed pressures. Add a reef-level action to cover all three scales.";
+  } else if (hasGlobalAction && hasReefAction) {
+    responseSummary.textContent = "Your mix addresses global warming and reef pressures. Add a watershed action to cover all three scales.";
   } else if (hasGlobalAction) {
-    responseSummary.textContent = "Your mix pairs action on the main global heat driver with local protection that can further reduce pressure on reefs.";
-  } else if (selectedCount === 1) {
-    responseSummary.textContent = "Your selected local scale can reduce additional pressure, but it cannot offset continued ocean warming.";
+    responseSummary.textContent = "Your selection addresses the main global heat driver. Add one watershed and one reef action for a broad mix.";
+  } else if (hasWatershedAction && hasReefAction) {
+    responseSummary.textContent = "Your mix addresses watershed and reef pressures. Add a global action to cover the main heat driver.";
+  } else if (hasWatershedAction) {
+    responseSummary.textContent = "Your selection focuses on coastal water quality. Add global and reef actions for a broad mix.";
   } else {
-    responseSummary.textContent = "Your mix reduces pressures at watershed and reef scales. These steps support recovery, but cannot offset continued ocean warming.";
+    responseSummary.textContent = "Your reef-level actions support habitat protection and recovery. Add global and watershed actions for a broad mix.";
   }
 }
 
