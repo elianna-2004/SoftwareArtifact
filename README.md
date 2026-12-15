@@ -56,6 +56,28 @@ access. Beneath the map, the reef
 condition explorer provides a conceptual illustration of possible habitat,
 coastal-protection, and community effects; it is not a local impact forecast.
 
+## Bleaching causes and responses
+
+After the reef-impact comparison, the cause explorer lets visitors select
+ocean heat, intense sunlight, or runoff/pollution to compare their roles.
+Sustained ocean heat is described as the leading driver of mass bleaching;
+sunlight may amplify heat stress, while water-quality pressures can harm
+nearshore corals and impede recovery. The bleaching sequence explains that a
+bleached coral is stressed, not necessarily dead.
+
+The response builder lets visitors combine global emissions reduction,
+watershed water-quality management, and reef-level stewardship/restoration.
+Its selection summary describes the scope of the chosen actions, not a
+scientific effectiveness score or a prediction. Local protections do not
+replace the need to address warming, and restoration is site-specific.
+
+The sections cite [NOAA's coral bleaching overview](https://oceanservice.noaa.gov/facts/coral_bleach.html),
+[EPA's reef threats](https://www.epa.gov/coral-reefs/threats-coral-reefs),
+[NOAA's changing ocean conditions](https://coralreef.noaa.gov/topics/changing-ocean-conditions),
+[NOAA's land-based pollution guidance](https://coralreef.noaa.gov/topics/lbsp),
+[NOAA's restoration overview](https://coralreef.noaa.gov/topics/coral-restoration),
+and [EPA's protective actions](https://www.epa.gov/coral-reefs/what-you-can-do-help-protect-coral-reefs).
+
 ## Deployment
 
 The public site is deployed from this repository with GitHub Actions and

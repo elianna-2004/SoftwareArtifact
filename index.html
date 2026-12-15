@@ -403,6 +403,100 @@
       </div>
     </div>
   </section>
+  <section class="bleaching-causes-section" aria-labelledby="bleaching-causes-title">
+    <div class="global-map-content">
+      <header class="learning-heading">
+        <p class="eyebrow"><span class="coral-mark" aria-hidden="true">✳</span> BLEACHING EXPLAINED · 01</p>
+        <h2 id="bleaching-causes-title">For mass bleaching, <span>heat leads.</span></h2>
+        <p>Select a stressor to follow its role. Sustained ocean heat is the leading driver of mass bleaching; bright sunlight and local water-quality pressures can intensify harm or make recovery harder.</p>
+      </header>
+
+      <div class="causes-panel">
+        <div class="stressor-options" role="group" aria-label="Explore factors that contribute to coral bleaching">
+          <button class="stressor-button is-active" type="button" data-stressor="heat" aria-pressed="true" aria-controls="stressor-detail">
+            <span class="stressor-index">01 <span>GLOBAL DRIVER</span></span>
+            <strong>Ocean heat</strong>
+            <span class="stressor-hint">The main trigger</span>
+          </button>
+          <button class="stressor-button" type="button" data-stressor="sunlight" aria-pressed="false" aria-controls="stressor-detail">
+            <span class="stressor-index">02 <span>AMPLIFIER</span></span>
+            <strong>Bright sunlight</strong>
+            <span class="stressor-hint">Adds strain in hot, shallow water</span>
+          </button>
+          <button class="stressor-button" type="button" data-stressor="runoff" aria-pressed="false" aria-controls="stressor-detail">
+            <span class="stressor-index">03 <span>LOCAL PRESSURE</span></span>
+            <strong>Runoff &amp; pollution</strong>
+            <span class="stressor-hint">Can harm reefs and slow recovery</span>
+          </button>
+        </div>
+
+        <div class="stressor-detail-layout">
+          <div id="stressor-visual" class="stressor-visual" data-stressor="heat" aria-hidden="true">
+            <span class="stressor-orbit stressor-orbit-one"></span>
+            <span class="stressor-orbit stressor-orbit-two"></span>
+            <span class="stressor-core"><span id="stressor-visual-label">HEAT</span></span>
+            <span class="stressor-visual-caption">A changing environment</span>
+          </div>
+          <div id="stressor-detail" class="stressor-detail" aria-live="polite" aria-atomic="true">
+            <p id="stressor-tag" class="detail-tag">PRIMARY GLOBAL DRIVER</p>
+            <h3 id="stressor-title">Heat that lasts</h3>
+            <p id="stressor-description">When water stays warmer than corals’ usual range, marine heat stress disrupts the partnership between coral animals and microscopic algae. Sustained ocean heat is the leading driver of mass bleaching.</p>
+            <p class="stressor-effect"><strong>Inside the coral:</strong> <span id="stressor-effect">The coral may expel some algae. It turns pale and loses a major food source, but bleaching does not automatically mean it is dead.</span></p>
+          </div>
+        </div>
+
+        <ol class="bleaching-sequence" aria-label="Simplified coral bleaching sequence">
+          <li><span>01</span><strong>Partnership</strong><small>Algae live in coral tissue</small></li>
+          <li><span>02</span><strong>Stress builds</strong><small>Heat or other stress disrupts it</small></li>
+          <li><span>03</span><strong>Algae leave</strong><small>Coral loses color and energy</small></li>
+          <li><span>04</span><strong>Recovery is possible</strong><small>If stress eases, some corals recover</small></li>
+        </ol>
+        <p class="learning-sources">Sources: <a href="https://oceanservice.noaa.gov/facts/coral_bleach.html" target="_blank" rel="noreferrer">NOAA on coral bleaching</a> · <a href="https://www.epa.gov/coral-reefs/threats-coral-reefs" target="_blank" rel="noreferrer">U.S. EPA on reef threats</a>. Other stressors can compound heat stress; they are not all equivalent causes of mass bleaching.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reef-response-section" aria-labelledby="reef-response-title">
+    <div class="global-map-content">
+      <header class="learning-heading">
+        <p class="eyebrow"><span class="coral-mark" aria-hidden="true">✳</span> ROOM TO RECOVER · 02</p>
+        <h2 id="reef-response-title">Build a response <span>at every scale.</span></h2>
+        <p>There is no single switch that prevents bleaching. Select actions to see how global climate work and local reef stewardship address different pressures.</p>
+      </header>
+
+      <div class="response-panel">
+        <div class="response-options" role="group" aria-label="Add conservation actions to a response plan">
+          <button class="response-option" type="button" data-action="global" aria-pressed="false" aria-controls="response-plan">
+            <span class="response-option-top"><span>01 · GLOBAL</span><span class="response-toggle">+ ADD</span></span>
+            <strong>Slow the warming</strong>
+            <span>Cut greenhouse-gas emissions to limit future ocean warming and acidification—the biggest long-term pressure.</span>
+          </button>
+          <button class="response-option" type="button" data-action="watershed" aria-pressed="false" aria-controls="response-plan">
+            <span class="response-option-top"><span>02 · WATERSHED</span><span class="response-toggle">+ ADD</span></span>
+            <strong>Keep coastal water clean</strong>
+            <span>Improve wastewater, stormwater, and erosion management to reduce sewage, excess nutrients, and sediment reaching reefs.</span>
+          </button>
+          <button class="response-option" type="button" data-action="reef" aria-pressed="false" aria-controls="response-plan">
+            <span class="response-option-top"><span>03 · REEF</span><span class="response-toggle">+ ADD</span></span>
+            <strong>Protect recovery time</strong>
+            <span>Support local monitoring, sustainable fishing, safe recreation, and science-guided restoration where conditions are suitable.</span>
+          </button>
+        </div>
+
+        <div id="response-plan" class="response-plan" aria-live="polite" aria-atomic="true">
+          <div class="response-plan-heading">
+            <span class="detail-tag">YOUR RESPONSE MIX</span>
+            <strong id="response-count">0 of 3 action scales</strong>
+          </div>
+          <div class="response-track" aria-hidden="true"><span id="response-track-fill"></span></div>
+          <p id="response-summary">Choose one or more actions above. Select an added action again to remove it.</p>
+        </div>
+
+        <p class="response-caveat">This is a menu of complementary actions, not a recovery score or forecast. Local protections can reduce additional stress and support resilience, but they cannot substitute for addressing global warming. Restoration is site-specific and does not guarantee recovery.</p>
+        <p class="learning-sources">Sources: <a href="https://coralreef.noaa.gov/topics/changing-ocean-conditions" target="_blank" rel="noreferrer">NOAA on changing ocean conditions</a> · <a href="https://coralreef.noaa.gov/topics/lbsp" target="_blank" rel="noreferrer">NOAA on land-based pollution</a> · <a href="https://coralreef.noaa.gov/topics/coral-restoration" target="_blank" rel="noreferrer">NOAA on coral restoration</a> · <a href="https://www.epa.gov/coral-reefs/what-you-can-do-help-protect-coral-reefs" target="_blank" rel="noreferrer">U.S. EPA actions to protect reefs</a>.</p>
+      </div>
+    </div>
+  </section>
   <script src="js/script.js"></script>
 </body>
 </html>

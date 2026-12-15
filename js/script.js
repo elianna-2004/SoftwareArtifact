@@ -221,6 +221,17 @@ const mapLocationMarkers = document.querySelectorAll(".map-location-marker");
 const reefConditionInput = document.querySelector("#reef-condition");
 const reefConditionValue = document.querySelector("#reef-condition-value");
 const reefImpactArt = document.querySelector("#reef-impact-art");
+const stressorButtons = document.querySelectorAll(".stressor-button");
+const stressorVisual = document.querySelector("#stressor-visual");
+const stressorVisualLabel = document.querySelector("#stressor-visual-label");
+const stressorTag = document.querySelector("#stressor-tag");
+const stressorTitle = document.querySelector("#stressor-title");
+const stressorDescription = document.querySelector("#stressor-description");
+const stressorEffect = document.querySelector("#stressor-effect");
+const responseButtons = document.querySelectorAll(".response-option");
+const responseCount = document.querySelector("#response-count");
+const responseTrackFill = document.querySelector("#response-track-fill");
+const responseSummary = document.querySelector("#response-summary");
 const alertColors = ["#54d4bd", "#9bdc77", "#f3d16f", "#f1a05f", "#ef795f", "#e85e6c"];
 const impactConditions = [
   {
@@ -251,6 +262,29 @@ const impactConditions = [
     ]
   }
 ];
+const bleachingStressors = {
+  heat: {
+    visual: "HEAT",
+    tag: "PRIMARY GLOBAL DRIVER",
+    title: "Heat that lasts",
+    description: "When water stays warmer than corals’ usual range, marine heat stress disrupts the partnership between coral animals and microscopic algae. Sustained ocean heat is the leading driver of mass bleaching.",
+    effect: "The coral may expel some algae. It turns pale and loses a major food source, but bleaching does not automatically mean it is dead."
+  },
+  sunlight: {
+    visual: "LIGHT",
+    tag: "HEAT AMPLIFIER",
+    title: "Sunlight adds strain",
+    description: "High solar exposure can intensify heat-related bleaching, especially for shallow corals in clear, calm conditions. Sunlight amplifies stress; it does not replace sustained ocean heat as the leading cause of mass bleaching.",
+    effect: "Heat combined with intense light can make the coral–algae partnership more vulnerable."
+  },
+  runoff: {
+    visual: "RUNOFF",
+    tag: "LOCAL PRESSURE",
+    title: "Water quality matters",
+    description: "Sediment, excess nutrients, sewage, and toxic pollutants can harm nearshore corals and degrade water quality. Some pollution can directly disrupt coral and algae; other local pressures raise disease risk or make recovery harder.",
+    effect: "Cleaner coastal water can reduce added stress, but local measures cannot stop ocean warming."
+  }
+};
 let selectedMapRegion = "global";
 let heatMapData = null;
 let heatMapSamples = null;
@@ -549,6 +583,44 @@ function updateReefImpact() {
   updateSliderTrack(reefConditionInput);
 }
 
+function selectBleachingStressor(button) {
+  const stressor = bleachingStressors[button.dataset.stressor];
+  stressorButtons.forEach((option) => {
+    const isActive = option === button;
+    option.classList.toggle("is-active", isActive);
+    option.setAttribute("aria-pressed", String(isActive));
+  });
+  stressorVisual.dataset.stressor = button.dataset.stressor;
+  stressorVisualLabel.textContent = stressor.visual;
+  stressorTag.textContent = stressor.tag;
+  stressorTitle.textContent = stressor.title;
+  stressorDescription.textContent = stressor.description;
+  stressorEffect.textContent = stressor.effect;
+}
+
+function updateResponsePlan() {
+  const selected = Array.from(responseButtons).filter((button) => button.getAttribute("aria-pressed") === "true");
+  const hasGlobalAction = selected.some((button) => button.dataset.action === "global");
+  const selectedCount = selected.length;
+
+  responseCount.textContent = `${selectedCount} of 3 action scales selected`;
+  responseTrackFill.style.width = `${(selectedCount / responseButtons.length) * 100}%`;
+
+  if (!selectedCount) {
+    responseSummary.textContent = "Choose one or more actions above. Select an added action again to remove it.";
+  } else if (selectedCount === 1 && hasGlobalAction) {
+    responseSummary.textContent = "Your selection addresses the main global heat driver. Add local protections to reduce additional pressures where reefs are managed.";
+  } else if (selectedCount === responseButtons.length) {
+    responseSummary.textContent = "Your mix spans global warming, coastal water quality, and reef stewardship. These actions complement one another; none guarantees recovery.";
+  } else if (hasGlobalAction) {
+    responseSummary.textContent = "Your mix pairs action on the main global heat driver with local protection that can further reduce pressure on reefs.";
+  } else if (selectedCount === 1) {
+    responseSummary.textContent = "Your selected local scale can reduce additional pressure, but it cannot offset continued ocean warming.";
+  } else {
+    responseSummary.textContent = "Your mix reduces pressures at watershed and reef scales. These steps support recovery, but cannot offset continued ocean warming.";
+  }
+}
+
 function renderMapMonth(data) {
   const monthIndex = Number(mapSlider.value);
   const dateLabel = formatMapDate(data.dates[monthIndex]);
@@ -655,4 +727,15 @@ heatGridCanvas.addEventListener("pointerleave", () => {
 });
 mapSlider.addEventListener("input", hideMapCellTooltip);
 reefConditionInput.addEventListener("input", updateReefImpact);
+stressorButtons.forEach((button) => {
+  button.addEventListener("click", () => selectBleachingStressor(button));
+});
+responseButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const isSelected = button.getAttribute("aria-pressed") === "true";
+    button.setAttribute("aria-pressed", String(!isSelected));
+    button.querySelector(".response-toggle").textContent = isSelected ? "+ ADD" : "✓ ADDED";
+    updateResponsePlan();
+  });
+});
 updateReefImpact();
